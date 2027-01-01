@@ -2424,7 +2424,7 @@
       document.getElementById("nav-camp-count").textContent = campaignersList.length;
 
       const sel = document.getElementById("sheet-camp-select");
-      const opts = [`<option value="">직접 입력 / 캠페이너 선택...</option>`];
+      const opts = [`<option value="">캠페이너 선택</option>`];
       campaignersList.forEach(c => {
         const t = getTeamName(c.teamId);
         const p = getPosName(c.positionId);
