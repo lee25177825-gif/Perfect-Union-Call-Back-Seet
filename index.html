@@ -2434,6 +2434,7 @@
         opts.push(`<option value="${escapeHtml(c.id)}" ${selected}>${escapeHtml(label)}</option>`);
       });
       sel.innerHTML = opts.join("");
+      sel.value = currentSheet.campaignerId || "";
 
       const vaultBtn = document.getElementById("btn-goto-my-vault");
       const activeCamp = campaignersList.find(c => c.id === currentSheet.campaignerId);
@@ -3736,6 +3737,8 @@
     // -----------------------------------------------------------------------
     function bootstrapApp() {
       loadLocalBackup();
+      currentSheet.campaignerId = "";
+      currentSheet.name = "";
       const todayISO = getTodayISO();
       document.getElementById("detail-date-start").value = todayISO;
       document.getElementById("detail-date-end").value = todayISO;
