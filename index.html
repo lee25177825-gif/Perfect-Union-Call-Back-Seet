@@ -1,0 +1,3769 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Perpect Union Call Back Sheet | 유니세프 후원 캠페인</title>
+  <!-- Google Fonts (로딩 지연 시에도 시스템 산세리프/명조 폰트로 즉시 폴백됨) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- 고화질 PNG 캡처용 html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       1. 기본 리셋 및 디자인 토큰 (외부 CSS CDN 의존 0% - 레이아웃 깨짐 원천 차단)
+       ===================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ecfdf5;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --kakao: #FEE500;
+      --kakao-hover: #f4dc00;
+      --kakao-text: #191919;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-sheet: 0 10px 30px rgba(15, 23, 42, 0.13);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      --font-serif: 'Nanum Myeongjo', 'Batang', 'Georgia', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       2. 상단 고정 헤더 & 네비게이션 탭
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 16px 0 16px;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #a7f3d0;
+    }
+
+    .sync-pill.saving {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bae6fd;
+    }
+
+    .sync-pill.local {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .sync-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-subtle {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-subtle:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-indigo {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .btn-indigo:hover {
+      background: #4338ca;
+    }
+
+    .btn-kakao {
+      background: var(--kakao);
+      color: var(--kakao-text);
+      border: 1px solid #ebd400;
+    }
+
+    .btn-kakao:hover {
+      background: var(--kakao-hover);
+    }
+
+    .btn-danger-soft {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid #fecdd3;
+    }
+
+    .btn-danger-soft:hover {
+      background: #ffe4e6;
+    }
+
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #be123c;
+    }
+
+    /* 탭 바 */
+    .header-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      border-bottom: 2.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .count-chip {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .nav-tab.active .count-chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* =====================================================================
+       3. 메인 레이아웃 컨테이너 (와이드 1260px 이상만 2단, 미만은 상하 세로 배치)
+       ===================================================================== */
+    .main-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 14px 48px 14px;
+    }
+
+    .sheet-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1260px) {
+      .sheet-workspace {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .control-column {
+        width: 420px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 108px;
+      }
+      .sheet-column {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+    }
+
+    /* =====================================================================
+       4. 원터치 순차 누적 체크 컨트롤 패널
+       ===================================================================== */
+    .control-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .camp-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .camp-select-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .select-input, .text-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .select-input:focus, .text-input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .slot-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .active-slot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .active-slot-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .auto-time-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+    }
+
+    .auto-time-toggle.on {
+      background: var(--primary-soft);
+      border-color: #7dd3fc;
+      color: var(--primary-hover);
+    }
+
+    /* 시간대 칩 그리드 */
+    .slot-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .slot-chip {
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      transition: all 0.12s ease;
+    }
+
+    .slot-chip:hover {
+      border-color: #94a3b8;
+      color: var(--text-main);
+    }
+
+    .slot-chip.has-data {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+
+    .slot-chip.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+    }
+
+    /* 순차 누적 원터치 버튼 5종 */
+    .funnel-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .funnel-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: #fff;
+      text-align: left;
+      transition: all 0.12s ease;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .funnel-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .funnel-btn:active {
+      transform: translateY(1px);
+    }
+
+    .funnel-btn .f-step {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .funnel-btn .f-desc {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+
+    .funnel-btn.step-contact {
+      border-color: #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
+    }
+    .funnel-btn.step-stop {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .funnel-btn.step-pt {
+      border-color: #c7d2fe;
+      background: #eef2ff;
+      color: #4338ca;
+    }
+    .funnel-btn.step-close {
+      border-color: #ddd6fe;
+      background: #f5f3ff;
+      color: #6d28d9;
+    }
+    .funnel-btn.step-sales {
+      grid-column: 1 / -1;
+      border-color: #6ee7b7;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      color: #065f46;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    /* 미세 조정 스테퍼 바 */
+    .fine-adjust-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .fine-adjust-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .fine-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .fine-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 5px 3px;
+      text-align: center;
+    }
+
+    .fine-item-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fine-item-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .step-mini-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-mini-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .fine-val {
+      font-size: 12px;
+      font-weight: 800;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       5. A4 콜백 시트 반응형 비례 스케일링 스테이지 & 원본 100% 종이 양식
+       ===================================================================== */
+    .sheet-column {
+      width: 100%;
+    }
+
+    #sheet-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 4px 0 12px 0;
+      overflow: hidden;
+    }
+
+    #sheet-scale-box {
+      position: relative;
+      width: 794px;
+      margin: 0 auto;
+    }
+
+    /* 원본 A4 시트 컨테이너 (고정 794px - 어떤 화면에서도 내부 표가 절대 찌그러지지 않음) */
+    #callback-sheet {
+      width: 794px;
+      min-height: 1090px;
+      background-color: #ffffff;
+      color: #111111;
+      padding: 34px 42px 38px 42px;
+      box-sizing: border-box;
+      box-shadow: var(--shadow-sheet);
+      border: 1px solid #d1d5db;
+      transform-origin: top left;
+      font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      position: relative;
+    }
+
+    /* 시트 상단 타이틀 + PJ 로고 */
+    .sheet-top-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-main-title {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #111111;
+      margin: 0;
+      text-align: center;
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+    }
+
+    .pj-logo-box {
+      position: absolute;
+      right: 2px;
+      top: -2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pj-logo-text {
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #1f2937;
+      margin-top: 2px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* 상단 인적/현장 정보 한 줄 배치 */
+    .sheet-meta-line {
+      display: grid;
+      grid-template-columns: 1.05fr 1.65fr 1.15fr 0.85fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 6px;
+      padding: 0 2px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .meta-label {
+      white-space: nowrap;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .sheet-inline-input {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      border: none;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: #111111;
+      padding: 2px 3px;
+      outline: none;
+    }
+
+    .sheet-inline-input:focus {
+      border-bottom-color: #0284c7;
+      background: rgba(2, 132, 199, 0.04);
+    }
+
+    /* 공통 시트 테이블 규칙 */
+    .sheet-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      border: 1.8px solid #111111;
+      background: #ffffff;
+    }
+
+    .sheet-table th,
+    .sheet-table td {
+      border: 1px solid #222222;
+      padding: 0;
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+
+    .sheet-header-cell {
+      background-color: #e8edf2;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111111;
+      text-align: center;
+      height: 29px;
+      letter-spacing: -0.1px;
+    }
+
+    /* 메인 타임테이블 */
+    .time-row {
+      height: 36px;
+      cursor: pointer;
+      transition: background-color 0.1s;
+    }
+
+    .time-row:hover {
+      background-color: #f8fafc;
+    }
+
+    .time-row.active-row {
+      background-color: #f0f9ff;
+    }
+
+    .time-cell {
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: 0.2px;
+      position: relative;
+    }
+
+    .time-row.active-row .time-cell::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      background-color: #0284c7;
+    }
+
+    .tally-cell {
+      padding: 3px 6px !important;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .tally-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      min-height: 26px;
+    }
+
+    .tally-svg {
+      width: 22px;
+      height: 22px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .objection-input {
+      width: 100%;
+      min-width: 0;
+      height: 34px;
+      box-sizing: border-box;
+      border: none;
+      background: transparent;
+      padding: 2px 7px;
+      font-size: 12.5px;
+      color: #111111;
+      outline: none;
+    }
+
+    .objection-input:focus {
+      background: rgba(2, 132, 199, 0.05);
+    }
+
+    /* TOTAL / SALES 합계 행 */
+    .total-row {
+      height: 40px;
+      background-color: #ffffff;
+    }
+
+    .total-label-cell {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .total-num-cell {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .sales-total-cell {
+      position: relative;
+      text-align: center;
+      height: 40px;
+    }
+
+    .sales-corner-label {
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: 0.2px;
+    }
+
+    .sales-total-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111111;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    /* 중단 Theme / Goals 및 잘했던 점 / 개선점 */
+    .section-gap-sm {
+      margin-top: 12px;
+    }
+
+    .sheet-textarea {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      border: none;
+      background: transparent;
+      resize: none;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #111111;
+      outline: none;
+      display: block;
+    }
+
+    .sheet-textarea:focus {
+      background: rgba(2, 132, 199, 0.04);
+    }
+
+    /* 중앙 명조체 슬로건 */
+    .sheet-slogan {
+      margin: 15px 0 14px 0;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #111111;
+    }
+
+    /* 하단 좌우 분할: 좌측 [Sales Check List] (34%) + 여백 (6%) + 우측 특이사항 / Note (60%) */
+    .sheet-bottom-split {
+      margin-top: 14px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+    }
+
+    .bottom-left-checklist {
+      width: 34%;
+      flex-shrink: 0;
+    }
+
+    .bottom-right-note {
+      width: 60%;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bottom-right-note .sheet-table {
+      height: 100%;
+    }
+
+    .checklist-row {
+      height: 25px;
+      cursor: pointer;
+    }
+
+    .checklist-row:hover {
+      background-color: #f8fafc;
+    }
+
+    .checklist-label-cell {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #111111;
+      padding: 0 4px !important;
+    }
+
+    .checklist-mark-cell {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #111111;
+      user-select: none;
+    }
+
+    /* =====================================================================
+       6. 탭 2 & 탭 3: 캠페이너 목록 · 개인별 시트 보관함 · 데이터 종합 대시보드
+       ===================================================================== */
+    .dir-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-kpi-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.highlight {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+    }
+
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .kpi-card.highlight .kpi-title,
+    .kpi-card.highlight .kpi-val {
+      color: #065f46;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .camp-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .camp-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .camp-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+    }
+
+    .camp-card:hover {
+      border-color: #38bdf8;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .camp-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-team {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border: 1px solid #bae6fd;
+    }
+
+    .badge-pos {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid #c7d2fe;
+    }
+
+    .badge-unassigned {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .mini-stat-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      text-align: center;
+    }
+
+    .mini-stat-box {
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      padding: 6px 4px;
+    }
+
+    .mini-stat-box.sales {
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+    }
+
+    /* 상세 페이지 기간 필터 버튼 */
+    .period-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .period-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-sub);
+    }
+
+    .period-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* 시간대별 성과 막대 표 */
+    .hourly-bar-row {
+      display: grid;
+      grid-template-columns: 68px 1fr 135px;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+      border-radius: 999px;
+    }
+
+    /* 보관 시트 리스트 아이템 */
+    .archive-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: #fff;
+      margin-bottom: 8px;
+    }
+
+    .archive-item:hover {
+      border-color: #94a3b8;
+    }
+
+    /* =====================================================================
+       7. 모달 시스템 (기본 display: none 강제 -> .active 시에만 flex 표시)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-panel.modal-lg {
+      max-width: 720px;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .master-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      margin-bottom: 7px;
+    }
+
+    /* 토스트 알림 */
+    .toast-wrap {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-wrap.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-box {
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       상단 고정 헤더 (GitHub/Firebase 설정 가이드 버튼 없음 - 깔끔한 업무용 UI)
+       ===================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand-group">
+          <div class="brand-badge">PJ</div>
+          <div class="brand-title-wrap">
+            <div class="brand-title">
+              <span>Perpect Union 콜백 시트</span>
+              <span id="sync-status-pill" class="sync-pill">
+                <span class="sync-dot"></span>
+                <span id="sync-status-text">자동 저장됨</span>
+              </span>
+            </div>
+            <div class="brand-sub">유니세프 F2F 후원 캠페인 실시간 체크 · 시트 보관함 · 데이터 종합</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-top-preview" type="button" class="btn btn-outline">🖼️ 완성본 미리보기</button>
+          <button id="btn-top-download" type="button" class="btn btn-primary">⬇️ 이미지 저장</button>
+          <button id="btn-top-kakao" type="button" class="btn btn-kakao">💬 카톡 공유</button>
+        </div>
+      </div>
+
+      <div class="header-nav-row">
+        <div class="nav-tabs">
+          <button id="tab-btn-sheet" type="button" class="nav-tab active">
+            <span>📋 콜백 시트 작성</span>
+          </button>
+          <button id="tab-btn-directory" type="button" class="nav-tab">
+            <span>👥 캠페이너 목록 · 데이터 종합</span>
+            <span id="nav-camp-count" class="count-chip">0</span>
+          </button>
+        </div>
+
+        <div style="padding: 6px 0;">
+          <button id="btn-open-master" type="button" class="btn btn-subtle">🏢 소속팀 · 직급 관리</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: 콜백 시트 작성 & 원터치 순차 체크 워크스페이스
+       ===================================================================== -->
+  <main id="view-sheet" class="main-container">
+    <div class="sheet-workspace">
+
+      <!-- 좌측(또는 상단): 캠페이너 선택 & 원터치 순차 누적 체크 패널 -->
+      <aside class="control-column">
+        <!-- 캠페이너 선택 & 새 시트 바 -->
+        <div class="card">
+          <div class="camp-bar">
+            <div class="camp-select-wrap">
+              <label for="sheet-camp-select" class="field-label">작성 캠페이너 선택 (시트 이름 자동 연동)</label>
+              <select id="sheet-camp-select" class="select-input">
+                <option value="">직접 입력 / 캠페이너 선택...</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:6px; align-self:flex-end;">
+              <button id="btn-quick-add-camp" type="button" class="btn btn-outline" style="padding:9px 11px;">+ 캠페이너 등록</button>
+              <button id="btn-goto-my-vault" type="button" class="btn btn-indigo hidden" style="padding:9px 11px;">내 보관함</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border-light);">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <label for="sheet-date-picker" style="font-size:11px; font-weight:700; color:var(--text-sub);">작성일:</label>
+              <input id="sheet-date-picker" type="date" class="text-input" style="width:auto; padding:4px 8px; font-size:12px;" />
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="btn-save-sheet-now" type="button" class="btn btn-subtle">💾 보관함 저장</button>
+              <button id="btn-reset-new-sheet" type="button" class="btn btn-outline">📄 새 시트</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 원터치 순차 누적 체크 패드 -->
+        <div class="card">
+          <div class="slot-header-row">
+            <div class="active-slot-badge">
+              <span>체크 시간대</span>
+              <span id="active-slot-label" class="active-slot-pill">13 ~ 14</span>
+            </div>
+            <button id="btn-toggle-autotime" type="button" class="auto-time-toggle on">
+              <span>⏱️ 자동 시간대 ON</span>
+            </button>
+          </div>
+
+          <!-- 11개 시간대 빠른 선택 칩 -->
+          <div id="slot-chips-container" class="slot-chips-grid"></div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:11.5px; font-weight:700; color:var(--text-sub);">진행한 최종 단계를 누르면 앞 단계까지 자동 체크됩니다</span>
+            <button id="btn-undo-check" type="button" class="btn btn-danger-soft" style="padding:4px 9px; font-size:11px;">↩ 방금 체크 취소</button>
+          </div>
+
+          <!-- 5단계 순차 누적 버튼 -->
+          <div class="funnel-buttons-grid">
+            <button type="button" data-funnel="contact" class="funnel-btn step-contact">
+              <div class="f-step"><span>1. 컨택 (Contact)</span><span>+1</span></div>
+              <div class="f-desc">Contact 만 +1 체크</div>
+            </button>
+
+            <button type="button" data-funnel="stop" class="funnel-btn step-stop">
+              <div class="f-step"><span>2. 스탑 (Stop)</span><span>+1</span></div>
+              <div class="f-desc">Contact ~ Stop 동시 체크</div>
+            </button>
+
+            <button type="button" data-funnel="presentation" class="funnel-btn step-pt">
+              <div class="f-step"><span>3. 프레젠테이션</span><span>+1</span></div>
+              <div class="f-desc">Contact ~ PT 순서대로 체크</div>
+            </button>
+
+            <button type="button" data-funnel="close" class="funnel-btn step-close">
+              <div class="f-step"><span>4. 클로즈 (Close)</span><span>+1</span></div>
+              <div class="f-desc">Contact ~ Close 전체 체크</div>
+            </button>
+
+            <button type="button" data-funnel="sales" class="funnel-btn step-sales">
+              <div>
+                <div class="f-step" style="font-size:14px;">🎉 5. 후원 성사 (SALES 달성!)</div>
+                <div class="f-desc">Contact ~ Close 전체 +1 및 하단 총 SALES +1</div>
+              </div>
+              <span style="font-size:15px; font-weight:800; background:#059669; color:#fff; padding:4px 10px; border-radius:999px;">SALES +1</span>
+            </button>
+          </div>
+
+          <!-- 개별 항목 [-]/[+] 미세 조정 -->
+          <div class="fine-adjust-box">
+            <div class="fine-adjust-header">
+              <span style="font-size:11px; font-weight:700; color:var(--text-sub);">선택 시간대 개별 개수 미세 조정</span>
+              <span id="fine-slot-indicator" style="font-size:11px; font-weight:800; color:var(--primary);">13 ~ 14시 기준</span>
+            </div>
+            <div class="fine-grid">
+              <div class="fine-item">
+                <div class="fine-item-label">Contact</div>
+                <div class="fine-item-ctrl">
+                  <button type="button" class="step-mini-btn" data-adj-field="contact" data-adj-delta="-1">-</button>
+                  <span id="fine-val-contact" class="fine-val">0</span>
+                  <button type="button" class="step-mini-btn" data-adj-field="contact" data-adj-delta="1">+</button>
+                </div>
+              </div>
+              <div class="fine-item">
+                <div class="fine-item-label">Stop</div>
+                <div class="fine-item-ctrl">
+                  <button type="button" class="step-mini-btn" data-adj-field="stop" data-adj-delta="-1">-</button>
+                  <span id="fine-val-stop" class="fine-val">0</span>
+                  <button type="button" class="step-mini-btn" data-adj-field="stop" data-adj-delta="1">+</button>
+                </div>
+              </div>
+              <div class="fine-item">
+                <div class="fine-item-label">PT</div>
+                <div class="fine-item-ctrl">
+                  <button type="button" class="step-mini-btn" data-adj-field="presentation" data-adj-delta="-1">-</button>
+                  <span id="fine-val-pt" class="fine-val">0</span>
+                  <button type="button" class="step-mini-btn" data-adj-field="presentation" data-adj-delta="1">+</button>
+                </div>
+              </div>
+              <div class="fine-item">
+                <div class="fine-item-label">Close</div>
+                <div class="fine-item-ctrl">
+                  <button type="button" class="step-mini-btn" data-adj-field="close" data-adj-delta="-1">-</button>
+                  <span id="fine-val-close" class="fine-val">0</span>
+                  <button type="button" class="step-mini-btn" data-adj-field="close" data-adj-delta="1">+</button>
+                </div>
+              </div>
+              <div class="fine-item" style="background:var(--emerald-soft); border-color:#a7f3d0;">
+                <div class="fine-item-label" style="color:#065f46;">총 SALES</div>
+                <div class="fine-item-ctrl">
+                  <button type="button" class="step-mini-btn" data-adj-field="sales" data-adj-delta="-1">-</button>
+                  <span id="fine-val-sales" class="fine-val" style="color:#065f46;">0</span>
+                  <button type="button" class="step-mini-btn" data-adj-field="sales" data-adj-delta="1">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 우측(또는 하단): 원본 100% 재현 A4 콜백 시트 (ResizeObserver 비례 스케일링 적용) -->
+      <section class="sheet-column">
+        <div id="sheet-stage">
+          <div id="sheet-scale-box">
+            <div id="callback-sheet">
+
+              <!-- 1. 상단 타이틀 & 우측 상단 PJ PERFECT UNION 로고 -->
+              <div class="sheet-top-header">
+                <h1 class="sheet-main-title">Perpect Union Call Back Sheet</h1>
+                <div class="pj-logo-box">
+                  <svg width="38" height="28" viewBox="0 0 46 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- P 심볼 -->
+                    <path d="M5 4H17C21.5 4 24.5 6.8 24.5 11C24.5 15.2 21.5 18 17 18H10.5V27H5V4ZM10.5 8.5V13.5H16.2C18.2 13.5 19.3 12.5 19.3 11C19.3 9.5 18.2 8.5 16.2 8.5H10.5Z" fill="#22252A"/>
+                    <!-- 골드 포인트 사각형 -->
+                    <rect x="25.5" y="4" width="5.5" height="5.5" fill="#D4A017"/>
+                    <!-- J 심볼 -->
+                    <path d="M35.5 4H41V19.5C41 24.8 37.4 28 31.8 28C27.2 28 24.2 25.5 23.8 21.2H29.1C29.4 22.7 30.3 23.4 31.9 23.4C34.2 23.4 35.5 22 35.5 19.3V4Z" fill="#22252A"/>
+                  </svg>
+                  <span class="pj-logo-text">PERFECT UNION</span>
+                </div>
+              </div>
+
+              <!-- 2. 인적/현장 정보 줄 (이름 / 필드 사이트 / 날짜 / 필드 인원) -->
+              <div class="sheet-meta-line">
+                <div class="meta-field">
+                  <span class="meta-label">이름:</span>
+                  <input id="sheet-input-name" type="text" class="sheet-inline-input" placeholder="이름 입력" />
+                </div>
+                <div class="meta-field">
+                  <span class="meta-label">필드 사이트:</span>
+                  <input id="sheet-input-site" type="text" class="sheet-inline-input" placeholder="예: 다이소 부산대점" />
+                </div>
+                <div class="meta-field">
+                  <span class="meta-label">날짜:</span>
+                  <input id="sheet-input-date" type="text" class="sheet-inline-input" placeholder="YYYY. MM. DD" />
+                </div>
+                <div class="meta-field">
+                  <span class="meta-label">필드 인원:</span>
+                  <input id="sheet-input-members" type="text" class="sheet-inline-input" placeholder="예: 3" />
+                </div>
+              </div>
+
+              <!-- 3. 메인 타임테이블 (Time 14% | Contact 17.2% | Stop 17.2% | Presentation 17.2% | Close 17.2% | Objection 17.2%) -->
+              <table class="sheet-table">
+                <colgroup>
+                  <col style="width: 14%;" />
+                  <col style="width: 17.2%;" />
+                  <col style="width: 17.2%;" />
+                  <col style="width: 17.2%;" />
+                  <col style="width: 17.2%;" />
+                  <col style="width: 17.2%;" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th class="sheet-header-cell">Time</th>
+                    <th class="sheet-header-cell">Contact</th>
+                    <th class="sheet-header-cell">Stop</th>
+                    <th class="sheet-header-cell">Presentation</th>
+                    <th class="sheet-header-cell">Close</th>
+                    <th class="sheet-header-cell">Objection</th>
+                  </tr>
+                </thead>
+                <tbody id="sheet-timetable-tbody">
+                  <!-- 페이지 로드 즉시 JS에서 10~11 ~ 20~21 행을 0ms 만에 즉시 생성 -->
+                </tbody>
+                <tfoot>
+                  <tr class="total-row">
+                    <td class="total-label-cell">TOTAL</td>
+                    <td id="sheet-total-contact" class="total-num-cell">0</td>
+                    <td id="sheet-total-stop" class="total-num-cell">0</td>
+                    <td id="sheet-total-pt" class="total-num-cell">0</td>
+                    <td id="sheet-total-close" class="total-num-cell">0</td>
+                    <td class="sales-total-cell">
+                      <span class="sales-corner-label">SALES</span>
+                      <span id="sheet-total-sales" class="sales-total-num">0</span>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <!-- 4. 중단 섹션 1: Theme 테마 | Goals 목표 -->
+              <table class="sheet-table section-gap-sm">
+                <colgroup>
+                  <col style="width: 50%;" />
+                  <col style="width: 50%;" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th class="sheet-header-cell">Theme 테마</th>
+                    <th class="sheet-header-cell">Goals 목표</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <textarea id="sheet-input-theme" rows="2" class="sheet-textarea" placeholder="오늘의 테마를 입력하세요"></textarea>
+                    </td>
+                    <td>
+                      <textarea id="sheet-input-goals" rows="2" class="sheet-textarea" placeholder="오늘의 목표를 입력하세요"></textarea>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- 5. 중앙 슬로건 -->
+              <div class="sheet-slogan">오늘은 핑계가 아니라 결과를 남기는 날이다.</div>
+
+              <!-- 6. 중단 섹션 2: 잘했던 점 | 개선점 -->
+              <table class="sheet-table">
+                <colgroup>
+                  <col style="width: 50%;" />
+                  <col style="width: 50%;" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th class="sheet-header-cell">잘했던 점</th>
+                    <th class="sheet-header-cell">개선점</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <textarea id="sheet-input-good" rows="3" class="sheet-textarea" placeholder="오늘 현장에서 잘했던 점"></textarea>
+                    </td>
+                    <td>
+                      <textarea id="sheet-input-improve" rows="3" class="sheet-textarea" placeholder="보완하고 개선할 점"></textarea>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- 7. 하단 좌우 분할: 좌측 [Sales Check List] (34%) + 여백 + 우측 특이사항 / Note (60%) -->
+              <div class="sheet-bottom-split">
+                <div class="bottom-left-checklist">
+                  <table class="sheet-table">
+                    <colgroup>
+                      <col style="width: 78%;" />
+                      <col style="width: 22%;" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th colspan="2" class="sheet-header-cell">[Sales Check List]</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sheet-checklist-tbody">
+                      <!-- 7개 체크리스트 즉시 렌더링 -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="bottom-right-note">
+                  <table class="sheet-table">
+                    <thead>
+                      <tr>
+                        <th class="sheet-header-cell" style="height:29px;">특이사항 / Note</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="vertical-align:top; height:175px;">
+                          <textarea id="sheet-input-note" class="sheet-textarea" style="height:173px;" placeholder="후원자 특이사항 및 현장 메모"></textarea>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: 캠페이너 목록 · 소속팀/직급별 종합 대시보드
+       ===================================================================== -->
+  <main id="view-directory" class="main-container hidden">
+    <div class="dir-top-bar">
+      <div>
+        <h2 style="margin:0; font-size:20px; font-weight:800;">캠페이너 목록 및 데이터 종합</h2>
+        <p style="margin:4px 0 0 0; font-size:12.5px; color:var(--text-sub);">소속팀·직급별 누적 성과를 비교하고, 캠페이너 카드를 클릭해 개인 시트 보관함과 기간별 통계를 확인하세요.</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button id="btn-dir-master" type="button" class="btn btn-outline">🏢 소속팀 · 직급 관리</button>
+        <button id="btn-dir-add-camp" type="button" class="btn btn-primary">+ 새 캠페이너 등록</button>
+      </div>
+    </div>
+
+    <div class="card filter-bar">
+      <div class="filter-group">
+        <select id="dir-filter-team" class="select-input" style="width:auto;">
+          <option value="">전체 소속팀</option>
+        </select>
+        <select id="dir-filter-pos" class="select-input" style="width:auto;">
+          <option value="">전체 직급</option>
+        </select>
+        <button id="btn-dir-reset-filter" type="button" class="btn btn-subtle hidden">필터 초기화</button>
+      </div>
+      <div style="min-width:220px; flex:0 1 280px;">
+        <input id="dir-search-input" type="text" class="text-input" placeholder="캠페이너 이름 또는 메모 검색..." />
+      </div>
+    </div>
+
+    <div style="margin-bottom:6px; font-size:12px; font-weight:800; color:var(--text-sub);" id="dir-scope-title">
+      전체 소속팀 · 전체 직급 누적 실적 요약
+    </div>
+
+    <div class="stats-kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">조회 캠페이너</div>
+        <div class="kpi-val"><span id="kpi-dir-camps">0</span><span style="font-size:13px; font-weight:600; margin-left:2px;">명</span></div>
+        <div class="kpi-sub">보관 시트 <strong id="kpi-dir-sheets">0</strong>장</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title" style="color:#0369a1;">누적 Contact</div>
+        <div class="kpi-val" id="kpi-dir-contact">0</div>
+        <div class="kpi-sub">총 컨택 수</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title" style="color:#1d4ed8;">누적 Stop</div>
+        <div class="kpi-val" id="kpi-dir-stop">0</div>
+        <div class="kpi-sub" id="kpi-dir-stop-rate">스탑률 0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title" style="color:#4338ca;">누적 PT</div>
+        <div class="kpi-val" id="kpi-dir-pt">0</div>
+        <div class="kpi-sub" id="kpi-dir-pt-rate">PT율 0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title" style="color:#6d28d9;">누적 Close</div>
+        <div class="kpi-val" id="kpi-dir-close">0</div>
+        <div class="kpi-sub" id="kpi-dir-close-rate">클로즈율 0%</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-title">누적 SALES</div>
+        <div class="kpi-val" id="kpi-dir-sales">0</div>
+        <div class="kpi-sub" id="kpi-dir-sales-rate" style="color:#047857;">최종 성사율 0%</div>
+      </div>
+    </div>
+
+    <div id="camp-cards-container" class="camp-cards-grid"></div>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 3: 캠페이너 개인 상세 페이지 (보관함 & 기간별/시간대별 데이터 종합)
+       ===================================================================== -->
+  <main id="view-detail" class="main-container hidden">
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button id="btn-detail-back" type="button" class="btn btn-subtle">← 목록으로</button>
+          <div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <h2 id="detail-camp-name" style="margin:0; font-size:20px; font-weight:800;">캠페이너</h2>
+              <span id="detail-camp-team" class="badge-pill badge-team">소속팀</span>
+              <span id="detail-camp-pos" class="badge-pill badge-pos">직급</span>
+            </div>
+            <div id="detail-camp-memo" style="font-size:12px; color:var(--text-sub); margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button id="btn-detail-write-today" type="button" class="btn btn-primary">✏️ 오늘 시트 작성/이어쓰기</button>
+          <button id="btn-detail-edit-camp" type="button" class="btn btn-outline">정보 수정</button>
+          <button id="btn-detail-del-camp" type="button" class="btn btn-danger-soft">삭제</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 기간 필터 바 -->
+    <div class="card" style="margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+      <div class="period-pills" id="detail-period-pills">
+        <button type="button" data-period="all" class="period-pill active">전체 누적</button>
+        <button type="button" data-period="today" class="period-pill">오늘</button>
+        <button type="button" data-period="week" class="period-pill">최근 7일</button>
+        <button type="button" data-period="month" class="period-pill">이번 달</button>
+        <button type="button" data-period="custom" class="period-pill">기간 직접 선택</button>
+      </div>
+      <div id="detail-custom-dates" class="hidden" style="display:flex; align-items:center; gap:6px;">
+        <input id="detail-date-start" type="date" class="text-input" style="width:auto; padding:5px 8px; font-size:12px;" />
+        <span>~</span>
+        <input id="detail-date-end" type="date" class="text-input" style="width:auto; padding:5px 8px; font-size:12px;" />
+      </div>
+    </div>
+
+    <!-- 개인 기간별 종합 KPI -->
+    <div class="stats-kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">조회 시트 수</div>
+        <div class="kpi-val"><span id="det-kpi-sheets">0</span><span style="font-size:13px; margin-left:2px;">장</span></div>
+        <div class="kpi-sub">작성 콜백 시트</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title" style="color:#0369a1;">Contact 합계</div>
+        <div class="kpi-val" id="det-kpi-contact">0</div>
+        <div class="kpi-sub" id="det-kpi-avg-c">시트당 평균 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title" style="color:#1d4ed8;">Stop 합계</div>
+        <div class="kpi-val" id="det-kpi-stop">0</div>
+        <div class="kpi-sub" id="det-kpi-rate-s">스탑률 0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title" style="color:#4338ca;">PT 합계</div>
+        <div class="kpi-val" id="det-kpi-pt">0</div>
+        <div class="kpi-sub" id="det-kpi-rate-p">PT율 0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title" style="color:#6d28d9;">Close 합계</div>
+        <div class="kpi-val" id="det-kpi-close">0</div>
+        <div class="kpi-sub" id="det-kpi-rate-cl">클로즈율 0%</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-title">SALES 합계</div>
+        <div class="kpi-val" id="det-kpi-sales">0</div>
+        <div class="kpi-sub" id="det-kpi-rate-sales" style="color:#047857;">성사율 0%</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px;">
+      <!-- 시간대별 누적 퍼포먼스 분석 -->
+      <div class="card">
+        <h3 style="margin:0 0 12px 0; font-size:15px; font-weight:800;">⏰ 시간대별 누적 성과 (10 ~ 21시)</h3>
+        <div id="detail-hourly-chart"></div>
+      </div>
+
+      <!-- 보관된 콜백 시트 목록 -->
+      <div class="card">
+        <h3 style="margin:0 0 12px 0; font-size:15px; font-weight:800;">🗂️ 보관된 콜백 시트 목록</h3>
+        <div id="detail-sheets-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       모달 1: 소속팀(Teams) · 직급(Positions) 마스터 관리 모달
+       ===================================================================== -->
+  <div id="modal-master" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">🏢 소속팀 · 직급 마스터 관리</h3>
+          <div style="font-size:11.5px; color:var(--text-sub); margin-top:2px;">이름을 수정하면 소속된 모든 캠페이너에게 오타 없이 일괄 반영됩니다.</div>
+        </div>
+        <button id="btn-close-master" type="button" class="btn btn-subtle">✕</button>
+      </div>
+
+      <div style="display:flex; gap:6px; padding:10px 20px 0 20px; border-bottom:1px solid var(--border-light); background:var(--bg-subtle);">
+        <button id="master-tab-teams" type="button" class="nav-tab active" style="padding:8px 12px;">
+          소속팀 목록 (<span id="master-cnt-teams">0</span>)
+        </button>
+        <button id="master-tab-positions" type="button" class="nav-tab" style="padding:8px 12px;">
+          직급 목록 (<span id="master-cnt-positions">0</span>)
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="form-master-add" style="display:flex; gap:8px; margin-bottom:14px;">
+          <input id="input-master-new" type="text" class="text-input" required placeholder="새 소속팀 이름 입력 (예: 창원팀)" />
+          <button type="submit" class="btn btn-primary" style="padding:0 16px;">+ 추가</button>
+        </form>
+        <div id="master-list-container"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-done-master" type="button" class="btn btn-primary">완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       모달 2: 캠페이너 등록 / 수정 모달 (소속팀·직급 드롭다운 선택 전용)
+       ===================================================================== -->
+  <div id="modal-campaigner" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="camp-modal-title" class="modal-title">새 캠페이너 등록</h3>
+        <button id="btn-close-camp-modal" type="button" class="btn btn-subtle">✕</button>
+      </div>
+      <form id="form-campaigner">
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <label for="camp-input-name" class="field-label">캠페이너 이름 <span style="color:var(--rose);">*</span></label>
+            <input id="camp-input-name" type="text" class="text-input" required placeholder="예: 이세민" />
+          </div>
+
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <label for="camp-select-team" class="field-label" style="margin:0;">소속팀 (목록에서 선택)</label>
+              <button id="btn-jump-team-master" type="button" style="font-size:11px; font-weight:700; color:var(--primary); text-decoration:underline;">+ 소속팀 관리 열기</button>
+            </div>
+            <select id="camp-select-team" class="select-input"></select>
+          </div>
+
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <label for="camp-select-pos" class="field-label" style="margin:0;">직급 (목록에서 선택)</label>
+              <button id="btn-jump-pos-master" type="button" style="font-size:11px; font-weight:700; color:var(--indigo); text-decoration:underline;">+ 직급 관리 열기</button>
+            </div>
+            <select id="camp-select-pos" class="select-input"></select>
+          </div>
+
+          <div>
+            <label for="camp-input-memo" class="field-label">메모 / 주력 필드 사이트 (선택)</label>
+            <input id="camp-input-memo" type="text" class="text-input" placeholder="예: 부산대·서면 주력 / 010-0000-0000" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-cancel-camp-modal" type="button" class="btn btn-subtle">취소</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       모달 3: 고화질 완성본 이미지 미리보기 & 카톡 공유 모달
+       ===================================================================== -->
+  <div id="modal-preview" class="modal-backdrop">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">🖼️ 콜백 시트 완성본 미리보기 (A4 고해상도 PNG)</h3>
+          <div style="font-size:11.5px; color:var(--text-sub); margin-top:2px;">아래 이미지를 저장하거나 카카오톡 공유 버튼으로 단톡방에 바로 전송할 수 있습니다.</div>
+        </div>
+        <button id="btn-close-preview" type="button" class="btn btn-subtle">✕</button>
+      </div>
+      <div class="modal-body" style="background:#cbd5e1; text-align:center; padding:16px;">
+        <img id="preview-captured-img" src="" alt="콜백 시트 완성본 미리보기" style="max-width:100%; height:auto; border-radius:4px; box-shadow:0 8px 25px rgba(0,0,0,0.22); background:#fff;" />
+      </div>
+      <div class="modal-footer">
+        <button id="btn-preview-copy" type="button" class="btn btn-outline">📋 클립보드 이미지 복사</button>
+        <button id="btn-preview-kakao" type="button" class="btn btn-kakao">💬 카카오톡 공유하기</button>
+        <a id="btn-preview-download" href="#" download="CallBackSheet.png" class="btn btn-primary" style="text-decoration:none;">⬇️ PNG 이미지 다운로드</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       모달 4: 커스텀 확인 모달 (브라우저 alert/confirm 대체)
+       ===================================================================== -->
+  <div id="modal-confirm" class="modal-backdrop">
+    <div class="modal-panel" style="max-width:380px;">
+      <div class="modal-header">
+        <h3 id="confirm-title" class="modal-title">확인</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-desc" style="margin:0; font-size:13px; color:var(--text-sub); line-height:1.55;"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-confirm-cancel" type="button" class="btn btn-subtle">취소</button>
+        <button id="btn-confirm-ok" type="button" class="btn btn-danger">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div id="toast-wrap" class="toast-wrap">
+    <div id="toast-box" class="toast-box">알림</div>
+  </div>
+
+  <!-- =====================================================================
+       애플리케이션 핵심 로직 (0ms 즉시 렌더링 + 백그라운드 Firebase 실시간 연동)
+       ===================================================================== -->
+  <script type="module">
+    // -----------------------------------------------------------------------
+    // 1. 상수 및 초기 기본 시드 데이터
+    // -----------------------------------------------------------------------
+    const TIME_SLOTS = [
+      "10 ~ 11", "11 ~ 12", "12 ~ 13", "13 ~ 14", "14 ~ 15",
+      "15 ~ 16", "16 ~ 17", "17 ~ 18", "18 ~ 19", "19 ~ 20", "20 ~ 21"
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { key: "see", label: "S.E.E" },
+      { key: "fiveSteps", label: "5 Steps" },
+      { key: "blTov", label: "BL & T.O.V" },
+      { key: "gifts", label: "G.I.F.T.S" },
+      { key: "taais", label: "T.A.A.I.S" },
+      { key: "cs", label: "CS" },
+      { key: "objectionHandling", label: "Objection Handling" }
+    ];
+
+    const DEFAULT_TEAMS = [
+      { id: "team_busan_1", name: "부산 1팀", order: 0 },
+      { id: "team_busan_2", name: "부산 2팀", order: 1 },
+      { id: "team_ulsan", name: "울산팀", order: 2 }
+    ];
+
+    const DEFAULT_POSITIONS = [
+      { id: "pos_campaigner", name: "캠페이너", order: 0 },
+      { id: "pos_senior", name: "시니어 캠페이너", order: 1 },
+      { id: "pos_leader", name: "팀리더", order: 2 }
+    ];
+
+    const LOCAL_CACHE_KEY = "pu_unicef_callback_v3_cache";
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD82if4lktITwYQnxZqWZ4CEncfqmbG0PQ",
+      authDomain: "perfect-union-call-back-seet.firebaseapp.com",
+      projectId: "perfect-union-call-back-seet",
+      storageBucket: "perfect-union-call-back-seet.firebasestorage.app",
+      messagingSenderId: "930563716057",
+      appId: "1:930563716057:web:0eda1320571a3fba871fc8",
+      measurementId: "G-VR9WQQXB5D"
+    };
+    const FIREBASE_APP_ID = "perfect-union-call-back-seet";
+
+    // -----------------------------------------------------------------------
+    // 2. 한국 표준시(KST) 날짜 & 현재 시간대 자동 감지 유틸리티
+    // -----------------------------------------------------------------------
+    function getKSTParts() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000));
+      return {
+        year: kst.getFullYear(),
+        month: String(kst.getMonth() + 1).padStart(2, "0"),
+        day: String(kst.getDate()).padStart(2, "0"),
+        hour: kst.getHours()
+      };
+    }
+
+    function getTodayISO() {
+      const { year, month, day } = getKSTParts();
+      return `${year}-${month}-${day}`;
+    }
+
+    function isoToSheetDate(iso) {
+      if (!iso || !iso.includes("-")) return isoToSheetDate(getTodayISO());
+      const [y, m, d] = iso.split("-");
+      return `${y}. ${m}. ${d}`;
+    }
+
+    function sheetDateToISO(str) {
+      if (!str) return getTodayISO();
+      const nums = String(str).match(/\d+/g);
+      if (nums && nums.length >= 3) {
+        const y = nums[0].length === 2 ? `20${nums[0]}` : nums[0];
+        const m = nums[1].padStart(2, "0");
+        const d = nums[2].padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+      return getTodayISO();
+    }
+
+    function detectCurrentSlotIndex() {
+      const { hour } = getKSTParts();
+      if (hour >= 10 && hour <= 20) return hour - 10;
+      if (hour < 10) return 0;
+      return TIME_SLOTS.length - 1;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. 바른 정(正) 획수 SVG 생성기 (명시적 width="22" height="22" viewBox="0 0 24 24")
+    // -----------------------------------------------------------------------
+    function buildTallyHtml(count) {
+      const n = Math.max(0, parseInt(count, 10) || 0);
+      if (n === 0) return "";
+      const fullGroups = Math.floor(n / 5);
+      const rem = n % 5;
+      const groups = [];
+      for (let i = 0; i < fullGroups; i++) groups.push(5);
+      if (rem > 0) groups.push(rem);
+
+      const svgs = groups.map(strokes => {
+        let paths = "";
+        // 1획: 상단 가로 (一)
+        if (strokes >= 1) paths += `<line x1="4" y1="5" x2="20" y2="5" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
+        // 2획: 중앙 세로 (丅)
+        if (strokes >= 2) paths += `<line x1="12" y1="5" x2="12" y2="20" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
+        // 3획: 우측 중간 가로 (上 자 형태 변형)
+        if (strokes >= 3) paths += `<line x1="12" y1="12" x2="19.5" y2="12" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
+        // 4획: 좌측 하단 세로
+        if (strokes >= 4) paths += `<line x1="6.5" y1="11.5" x2="6.5" y2="20" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
+        // 5획: 하단 가로 마감 (正 완성)
+        if (strokes >= 5) paths += `<line x1="3.5" y1="20" x2="20.5" y2="20" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
+
+        return `<svg class="tally-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
+      }).join("");
+
+      return `<div class="tally-wrap">${svgs}</div>`;
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. 애플리케이션 상태 구조 & 로컬 캐시 즉시 복원
+    // -----------------------------------------------------------------------
+    function createBlankSheet(overrides = {}) {
+      const todayISO = overrides.dateISO || getTodayISO();
+      const rows = {};
+      TIME_SLOTS.forEach(slot => {
+        rows[slot] = { contact: 0, stop: 0, presentation: 0, close: 0, objection: "" };
+      });
+      const checklist = {};
+      CHECKLIST_ITEMS.forEach(it => { checklist[it.key] = false; });
+
+      return {
+        sheetId: overrides.sheetId || `sheet_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        campaignerId: overrides.campaignerId || "",
+        name: overrides.name || "",
+        fieldSite: overrides.fieldSite || "",
+        dateISO: todayISO,
+        date: overrides.date || isoToSheetDate(todayISO),
+        fieldMembers: overrides.fieldMembers || "",
+        rows,
+        sales: 0,
+        theme: "",
+        goals: "",
+        goodPoints: "",
+        improvements: "",
+        checklist,
+        note: "",
+        updatedAt: Date.now()
+      };
+    }
+
+    function normalizeSheet(raw) {
+      const base = createBlankSheet({
+        sheetId: raw?.sheetId || raw?.id,
+        campaignerId: raw?.campaignerId || "",
+        name: raw?.name || "",
+        dateISO: raw?.dateISO || sheetDateToISO(raw?.date)
+      });
+      base.fieldSite = raw?.fieldSite || "";
+      base.date = raw?.date || isoToSheetDate(base.dateISO);
+      base.fieldMembers = raw?.fieldMembers || "";
+      base.sales = Math.max(0, parseInt(raw?.sales, 10) || 0);
+      base.theme = raw?.theme || "";
+      base.goals = raw?.goals || "";
+      base.goodPoints = raw?.goodPoints || "";
+      base.improvements = raw?.improvements || "";
+      base.note = raw?.note || "";
+      base.updatedAt = raw?.updatedAt || Date.now();
+
+      if (raw?.rows) {
+        TIME_SLOTS.forEach(slot => {
+          if (raw.rows[slot]) {
+            base.rows[slot] = {
+              contact: Math.max(0, parseInt(raw.rows[slot].contact, 10) || 0),
+              stop: Math.max(0, parseInt(raw.rows[slot].stop, 10) || 0),
+              presentation: Math.max(0, parseInt(raw.rows[slot].presentation, 10) || 0),
+              close: Math.max(0, parseInt(raw.rows[slot].close, 10) || 0),
+              objection: raw.rows[slot].objection || ""
+            };
+          }
+        });
+      }
+      if (raw?.checklist) {
+        CHECKLIST_ITEMS.forEach(it => {
+          base.checklist[it.key] = Boolean(raw.checklist[it.key]);
+        });
+      }
+      return base;
+    }
+
+    // 런타임 상태
+    let teamsList = [...DEFAULT_TEAMS];
+    let positionsList = [...DEFAULT_POSITIONS];
+    let campaignersList = [];
+    let sheetsList = [];
+
+    let currentSheet = createBlankSheet();
+    let selectedSlotIndex = detectCurrentSlotIndex();
+    let autoTimeEnabled = true;
+    let undoStack = [];
+
+    let activeView = "sheet"; // 'sheet' | 'directory' | 'detail'
+    let activeMasterTab = "teams"; // 'teams' | 'positions'
+    let inlineEditMasterId = null;
+    let editingCampaignerId = null;
+
+    let dirTeamFilter = "";
+    let dirPosFilter = "";
+    let detailCampaignerId = null;
+    let detailPeriod = "all";
+
+    let confirmAction = null;
+    let autoSaveTimer = null;
+    let lastCapturedBlob = null;
+    let lastCapturedFile = null;
+
+    // Firebase 핸들
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let firestoreModule = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "unicef-perfect-union-v3";
+
+    // 로컬 백업 로드 (초기 0ms 렌더링 지원용)
+    function loadLocalBackup() {
+      try {
+        const raw = window.localStorage.getItem(LOCAL_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.teams) && parsed.teams.length > 0) teamsList = parsed.teams;
+        if (Array.isArray(parsed.positions) && parsed.positions.length > 0) positionsList = parsed.positions;
+        if (Array.isArray(parsed.campaigners)) campaignersList = parsed.campaigners;
+        if (Array.isArray(parsed.sheets)) sheetsList = parsed.sheets.map(normalizeSheet);
+        if (parsed.currentSheet) {
+          currentSheet = normalizeSheet(parsed.currentSheet);
+        }
+      } catch (_) {
+        // iframe 샌드박스 등에서 localStorage 제한 시 무시하고 인메모리 기본값 유지
+      }
+    }
+
+    function saveLocalBackup() {
+      try {
+        window.localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({
+          teams: teamsList,
+          positions: positionsList,
+          campaigners: campaignersList,
+          sheets: sheetsList,
+          currentSheet
+        }));
+      } catch (_) {}
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. A4 콜백 시트 ResizeObserver 비례 스케일링 (미리보기 잘림·여백 0%)
+    // -----------------------------------------------------------------------
+    function updateSheetScale() {
+      const stage = document.getElementById("sheet-stage");
+      const scaleBox = document.getElementById("sheet-scale-box");
+      const sheet = document.getElementById("callback-sheet");
+      if (!stage || !scaleBox || !sheet) return;
+
+      const availableWidth = stage.clientWidth;
+      if (availableWidth <= 0) return;
+
+      const scale = Math.min(1, Math.max(0.28, (availableWidth - 16) / 794));
+      sheet.style.transform = `scale(${scale})`;
+
+      const naturalHeight = sheet.offsetHeight || 1095;
+      scaleBox.style.width = `${Math.round(794 * scale)}px`;
+      scaleBox.style.height = `${Math.round(naturalHeight * scale)}px`;
+    }
+
+    function initResizeObserver() {
+      const stage = document.getElementById("sheet-stage");
+      const sheet = document.getElementById("callback-sheet");
+      if (window.ResizeObserver && stage && sheet) {
+        const ro = new ResizeObserver(() => updateSheetScale());
+        ro.observe(stage);
+        ro.observe(sheet);
+      }
+      window.addEventListener("resize", updateSheetScale);
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. 시트 초기 DOM 생성 (타임테이블 11행 + 체크리스트 7행 즉시 빌드)
+    // -----------------------------------------------------------------------
+    function buildSheetStaticRows() {
+      // 타임테이블 11행
+      const tbody = document.getElementById("sheet-timetable-tbody");
+      tbody.innerHTML = TIME_SLOTS.map((slot, idx) => `
+        <tr class="time-row" data-slot-idx="${idx}">
+          <td class="time-cell">${slot}</td>
+          <td class="tally-cell" id="cell-contact-${idx}"></td>
+          <td class="tally-cell" id="cell-stop-${idx}"></td>
+          <td class="tally-cell" id="cell-pt-${idx}"></td>
+          <td class="tally-cell" id="cell-close-${idx}"></td>
+          <td>
+            <input type="text" class="objection-input" data-obj-idx="${idx}" placeholder="" />
+          </td>
+        </tr>
+      `).join("");
+
+      // 하단 Sales Check List 7행
+      const clTbody = document.getElementById("sheet-checklist-tbody");
+      clTbody.innerHTML = CHECKLIST_ITEMS.map(item => `
+        <tr class="checklist-row" data-check-key="${item.key}">
+          <td class="checklist-label-cell">${escapeHtml(item.label)}</td>
+          <td class="checklist-mark-cell" id="check-mark-${item.key}"></td>
+        </tr>
+      `).join("");
+
+      // 컨트롤 패널의 11개 시간대 칩
+      const chipsWrap = document.getElementById("slot-chips-container");
+      chipsWrap.innerHTML = TIME_SLOTS.map((slot, idx) => `
+        <button type="button" class="slot-chip" data-chip-idx="${idx}">${slot}</button>
+      `).join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. 전체 화면 렌더링 함수 (시트 + 컨트롤러 + 드롭다운)
+    // -----------------------------------------------------------------------
+    function computeSheetTotals(sheetObj) {
+      let contact = 0, stop = 0, presentation = 0, close = 0;
+      TIME_SLOTS.forEach(slot => {
+        const r = sheetObj.rows?.[slot];
+        if (r) {
+          contact += Number(r.contact) || 0;
+          stop += Number(r.stop) || 0;
+          presentation += Number(r.presentation) || 0;
+          close += Number(r.close) || 0;
+        }
+      });
+      return {
+        contact,
+        stop,
+        presentation,
+        close,
+        sales: Number(sheetObj.sales) || 0
+      };
+    }
+
+    function getTeamName(teamId) {
+      if (!teamId) return "";
+      return teamsList.find(t => t.id === teamId)?.name || "";
+    }
+
+    function getPosName(posId) {
+      if (!posId) return "";
+      return positionsList.find(p => p.id === posId)?.name || "";
+    }
+
+    function renderSheetAndControls() {
+      const activeSlot = TIME_SLOTS[selectedSlotIndex];
+
+      // 상단 인적/현장 입력칸 동기화 (포커스 중이 아닐 때만 덮어쓰기)
+      const bindVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val ?? "";
+      };
+
+      bindVal("sheet-input-name", currentSheet.name);
+      bindVal("sheet-input-site", currentSheet.fieldSite);
+      bindVal("sheet-input-date", currentSheet.date);
+      bindVal("sheet-input-members", currentSheet.fieldMembers);
+      bindVal("sheet-date-picker", currentSheet.dateISO);
+
+      bindVal("sheet-input-theme", currentSheet.theme);
+      bindVal("sheet-input-goals", currentSheet.goals);
+      bindVal("sheet-input-good", currentSheet.goodPoints);
+      bindVal("sheet-input-improve", currentSheet.improvements);
+      bindVal("sheet-input-note", currentSheet.note);
+
+      // 11개 시간대 행 & 칩 업데이트
+      TIME_SLOTS.forEach((slot, idx) => {
+        const r = currentSheet.rows[slot] || { contact: 0, stop: 0, presentation: 0, close: 0, objection: "" };
+        document.getElementById(`cell-contact-${idx}`).innerHTML = buildTallyHtml(r.contact);
+        document.getElementById(`cell-stop-${idx}`).innerHTML = buildTallyHtml(r.stop);
+        document.getElementById(`cell-pt-${idx}`).innerHTML = buildTallyHtml(r.presentation);
+        document.getElementById(`cell-close-${idx}`).innerHTML = buildTallyHtml(r.close);
+
+        const objInput = document.querySelector(`input[data-obj-idx="${idx}"]`);
+        if (objInput && document.activeElement !== objInput) {
+          objInput.value = r.objection || "";
+        }
+
+        const tr = document.querySelector(`tr[data-slot-idx="${idx}"]`);
+        if (tr) tr.classList.toggle("active-row", idx === selectedSlotIndex);
+
+        const chip = document.querySelector(`button[data-chip-idx="${idx}"]`);
+        if (chip) {
+          const hasData = (r.contact + r.stop + r.presentation + r.close) > 0;
+          chip.classList.toggle("selected", idx === selectedSlotIndex);
+          chip.classList.toggle("has-data", hasData && idx !== selectedSlotIndex);
+        }
+      });
+
+      // 합계 행 업데이트
+      const totals = computeSheetTotals(currentSheet);
+      document.getElementById("sheet-total-contact").textContent = totals.contact;
+      document.getElementById("sheet-total-stop").textContent = totals.stop;
+      document.getElementById("sheet-total-pt").textContent = totals.presentation;
+      document.getElementById("sheet-total-close").textContent = totals.close;
+      document.getElementById("sheet-total-sales").textContent = totals.sales;
+
+      // 체크리스트 7개 업데이트
+      CHECKLIST_ITEMS.forEach(item => {
+        const cell = document.getElementById(`check-mark-${item.key}`);
+        if (cell) cell.textContent = currentSheet.checklist[item.key] ? "✓" : "";
+      });
+
+      // 컨트롤 패널 선택 시간대 및 미세조정 숫자
+      document.getElementById("active-slot-label").textContent = activeSlot;
+      document.getElementById("fine-slot-indicator").textContent = `${activeSlot}시 기준`;
+      const curRow = currentSheet.rows[activeSlot];
+      document.getElementById("fine-val-contact").textContent = curRow.contact;
+      document.getElementById("fine-val-stop").textContent = curRow.stop;
+      document.getElementById("fine-val-pt").textContent = curRow.presentation;
+      document.getElementById("fine-val-close").textContent = curRow.close;
+      document.getElementById("fine-val-sales").textContent = currentSheet.sales;
+
+      const autoBtn = document.getElementById("btn-toggle-autotime");
+      autoBtn.classList.toggle("on", autoTimeEnabled);
+      autoBtn.innerHTML = `<span>⏱️ 자동 시간대 ${autoTimeEnabled ? "ON" : "OFF"}</span>`;
+
+      renderCampaignerSelectOptions();
+      updateSheetScale();
+    }
+
+    function renderCampaignerSelectOptions() {
+      document.getElementById("nav-camp-count").textContent = campaignersList.length;
+
+      const sel = document.getElementById("sheet-camp-select");
+      const opts = [`<option value="">직접 입력 / 캠페이너 선택...</option>`];
+      campaignersList.forEach(c => {
+        const t = getTeamName(c.teamId);
+        const p = getPosName(c.positionId);
+        const aff = [t, p].filter(Boolean).join(" · ");
+        const label = aff ? `${c.name} (${aff})` : c.name;
+        const selected = c.id === currentSheet.campaignerId ? "selected" : "";
+        opts.push(`<option value="${escapeHtml(c.id)}" ${selected}>${escapeHtml(label)}</option>`);
+      });
+      sel.innerHTML = opts.join("");
+
+      const vaultBtn = document.getElementById("btn-goto-my-vault");
+      const activeCamp = campaignersList.find(c => c.id === currentSheet.campaignerId);
+      if (activeCamp) {
+        const cnt = sheetsList.filter(s => s.campaignerId === activeCamp.id).length;
+        vaultBtn.textContent = `${activeCamp.name} 보관함 (${cnt})`;
+        vaultBtn.classList.remove("hidden");
+      } else {
+        vaultBtn.classList.add("hidden");
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. 원터치 순차 누적 체크 & 실행 취소 & 자동 저장
+    // -----------------------------------------------------------------------
+    function pushUndoSnapshot() {
+      undoStack.push(JSON.stringify({
+        rows: currentSheet.rows,
+        sales: currentSheet.sales
+      }));
+      if (undoStack.length > 35) undoStack.shift();
+    }
+
+    function handleSequentialCheck(stage) {
+      if (autoTimeEnabled) {
+        selectedSlotIndex = detectCurrentSlotIndex();
+      }
+      pushUndoSnapshot();
+      const slot = TIME_SLOTS[selectedSlotIndex];
+      const row = currentSheet.rows[slot];
+
+      if (stage === "contact") {
+        row.contact += 1;
+      } else if (stage === "stop") {
+        row.contact += 1;
+        row.stop += 1;
+      } else if (stage === "presentation") {
+        row.contact += 1;
+        row.stop += 1;
+        row.presentation += 1;
+      } else if (stage === "close") {
+        row.contact += 1;
+        row.stop += 1;
+        row.presentation += 1;
+        row.close += 1;
+      } else if (stage === "sales") {
+        row.contact += 1;
+        row.stop += 1;
+        row.presentation += 1;
+        row.close += 1;
+        currentSheet.sales += 1;
+      }
+
+      renderSheetAndControls();
+      scheduleAutoSave();
+    }
+
+    function handleUndoCheck() {
+      if (undoStack.length === 0) {
+        showToast("취소할 최근 체크 내역이 없습니다.");
+        return;
+      }
+      const prev = JSON.parse(undoStack.pop());
+      currentSheet.rows = prev.rows;
+      currentSheet.sales = prev.sales;
+      renderSheetAndControls();
+      scheduleAutoSave();
+      showToast("방금 체크한 내역을 되돌렸습니다.");
+    }
+
+    function handleFineAdjust(field, delta) {
+      pushUndoSnapshot();
+      const slot = TIME_SLOTS[selectedSlotIndex];
+      if (field === "sales") {
+        currentSheet.sales = Math.max(0, currentSheet.sales + delta);
+      } else {
+        currentSheet.rows[slot][field] = Math.max(0, (currentSheet.rows[slot][field] || 0) + delta);
+      }
+      renderSheetAndControls();
+      scheduleAutoSave();
+    }
+
+    function scheduleAutoSave() {
+      currentSheet.updatedAt = Date.now();
+      upsertSheetInMemory(currentSheet);
+      saveLocalBackup();
+
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        persistSheetToCloud(currentSheet, false);
+      }, 450);
+    }
+
+    function upsertSheetInMemory(sheetObj) {
+      const copy = normalizeSheet(JSON.parse(JSON.stringify(sheetObj)));
+      const idx = sheetsList.findIndex(s => s.sheetId === copy.sheetId);
+      if (idx >= 0) sheetsList[idx] = copy;
+      else sheetsList.unshift(copy);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. 오프스크린 복제 기반 완벽한 고화질 A4 PNG 캡처 (글자 잘림/스케일 왜곡 0%)
+    // -----------------------------------------------------------------------
+    async function captureCleanSheetCanvas() {
+      const original = document.getElementById("callback-sheet");
+
+      // 화면 밖 고정 794px 오프스크린 래퍼 생성
+      const offscreen = document.createElement("div");
+      offscreen.style.position = "fixed";
+      offscreen.style.left = "-9999px";
+      offscreen.style.top = "0";
+      offscreen.style.width = "794px";
+      offscreen.style.background = "#ffffff";
+      offscreen.style.zIndex = "-1";
+
+      const clone = original.cloneNode(true);
+      clone.style.transform = "none";
+      clone.style.boxShadow = "none";
+      clone.style.margin = "0";
+
+      // 선택된 시간대 하이라이트 배경 제거 (순수 종이 문서처럼 출력)
+      clone.querySelectorAll(".active-row").forEach(tr => tr.classList.remove("active-row"));
+
+      // 원본과 복제본의 모든 input / textarea를 매칭하여 줄바꿈·정렬이 완벽히 보존되는 텍스트 노드로 치환
+      const origInputs = original.querySelectorAll("input");
+      const cloneInputs = clone.querySelectorAll("input");
+      origInputs.forEach((origEl, i) => {
+        const cloneEl = cloneInputs[i];
+        if (!cloneEl) return;
+        const span = document.createElement("div");
+        span.textContent = origEl.value || "";
+        span.style.fontSize = window.getComputedStyle(origEl).fontSize;
+        span.style.fontWeight = window.getComputedStyle(origEl).fontWeight;
+        span.style.color = "#111111";
+        span.style.padding = window.getComputedStyle(origEl).padding;
+        span.style.minHeight = "20px";
+        span.style.display = "flex";
+        span.style.alignItems = "center";
+        span.style.whiteSpace = "nowrap";
+        span.style.overflow = "hidden";
+        cloneEl.parentNode.replaceChild(span, cloneEl);
+      });
+
+      const origTextareas = original.querySelectorAll("textarea");
+      const cloneTextareas = clone.querySelectorAll("textarea");
+      origTextareas.forEach((origEl, i) => {
+        const cloneEl = cloneTextareas[i];
+        if (!cloneEl) return;
+        const div = document.createElement("div");
+        div.textContent = origEl.value || "";
+        div.style.fontSize = window.getComputedStyle(origEl).fontSize;
+        div.style.lineHeight = window.getComputedStyle(origEl).lineHeight;
+        div.style.color = "#111111";
+        div.style.padding = window.getComputedStyle(origEl).padding;
+        div.style.minHeight = `${origEl.offsetHeight || 56}px`;
+        div.style.whiteSpace = "pre-wrap";
+        div.style.wordBreak = "break-word";
+        div.style.boxSizing = "border-box";
+        cloneEl.parentNode.replaceChild(div, cloneEl);
+      });
+
+      offscreen.appendChild(clone);
+      document.body.appendChild(offscreen);
+
+      try {
+        await new Promise(r => setTimeout(r, 40));
+        const canvas = await window.html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          width: 794,
+          windowWidth: 794
+        });
+        return canvas;
+      } finally {
+        document.body.removeChild(offscreen);
+      }
+    }
+
+    function getSheetFileName(sheetObj = currentSheet) {
+      const cleanName = (sheetObj.name || "캠페이너").trim().replace(/\s+/g, "_");
+      const cleanDate = (sheetObj.dateISO || getTodayISO());
+      return `CallBackSheet_${cleanName}_${cleanDate}.png`;
+    }
+
+    async function prepareCapturedAssets() {
+      const canvas = await captureCleanSheetCanvas();
+      const dataUrl = canvas.toDataURL("image/png");
+      const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+      const fileName = getSheetFileName(currentSheet);
+      lastCapturedBlob = blob;
+      lastCapturedFile = new File([blob], fileName, { type: "image/png" });
+      return { dataUrl, fileName, blob, file: lastCapturedFile };
+    }
+
+    async function openPreviewModalWithCapture() {
+      try {
+        showToast("완성본 미리보기 이미지를 생성하고 있습니다...");
+        const { dataUrl, fileName } = await prepareCapturedAssets();
+        document.getElementById("preview-captured-img").src = dataUrl;
+        const dlBtn = document.getElementById("btn-preview-download");
+        dlBtn.href = dataUrl;
+        dlBtn.download = fileName;
+        openModal("modal-preview");
+      } catch (err) {
+        console.error("미리보기 캡처 오류:", err);
+        showToast("이미지 생성 중 오류가 발생했습니다.");
+      }
+    }
+
+    async function triggerDirectDownload() {
+      try {
+        showToast("고화질 PNG 이미지를 저장하고 있습니다...");
+        const { dataUrl, fileName } = await prepareCapturedAssets();
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("이미지 다운로드가 완료되었습니다.");
+      } catch (err) {
+        console.error("다운로드 오류:", err);
+        showToast("이미지 저장에 실패했습니다.");
+      }
+    }
+
+    async function triggerKakaoShare() {
+      try {
+        showToast("카카오톡 공유용 시트 이미지를 준비 중입니다...");
+        const { dataUrl, fileName, file } = await prepareCapturedAssets();
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Perpect Union Call Back Sheet",
+            text: `${currentSheet.name ? currentSheet.name + " " : ""}콜백 시트 (${currentSheet.date})`
+          });
+          return;
+        }
+
+        // PC 등 Web Share 파일 미지원 환경에서는 즉시 완성본 미리보기 모달을 띄워 복사/다운로드 안내
+        document.getElementById("preview-captured-img").src = dataUrl;
+        const dlBtn = document.getElementById("btn-preview-download");
+        dlBtn.href = dataUrl;
+        dlBtn.download = fileName;
+        openModal("modal-preview");
+        showToast("미리보기 창에서 [클립보드 이미지 복사] 후 카톡에 붙여넣기 하세요!");
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        console.error("공유 오류:", err);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. VIEW 2 & VIEW 3: 캠페이너 디렉토리 & 개인 보관함 대시보드 렌더링
+    // -----------------------------------------------------------------------
+    function populateFilterAndModalDropdowns(preserveTeam = null, preservePos = null) {
+      // 디렉토리 필터
+      const fTeam = document.getElementById("dir-filter-team");
+      const fPos = document.getElementById("dir-filter-pos");
+
+      fTeam.innerHTML = `<option value="">전체 소속팀</option>` +
+        teamsList.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === dirTeamFilter ? "selected" : ""}>${escapeHtml(t.name)}</option>`).join("") +
+        `<option value="__NONE__" ${dirTeamFilter === "__NONE__" ? "selected" : ""}>소속팀 미지정</option>`;
+
+      fPos.innerHTML = `<option value="">전체 직급</option>` +
+        positionsList.map(p => `<option value="${escapeHtml(p.id)}" ${p.id === dirPosFilter ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("") +
+        `<option value="__NONE__" ${dirPosFilter === "__NONE__" ? "selected" : ""}>직급 미지정</option>`;
+
+      // 캠페이너 등록 모달 드롭다운
+      const mTeam = document.getElementById("camp-select-team");
+      const mPos = document.getElementById("camp-select-pos");
+      const tVal = preserveTeam !== null ? preserveTeam : mTeam.value;
+      const pVal = preservePos !== null ? preservePos : mPos.value;
+
+      mTeam.innerHTML = `<option value="">소속팀 선택 (미지정)</option>` +
+        teamsList.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === tVal ? "selected" : ""}>${escapeHtml(t.name)}</option>`).join("");
+
+      mPos.innerHTML = `<option value="">직급 선택 (미지정)</option>` +
+        positionsList.map(p => `<option value="${escapeHtml(p.id)}" ${p.id === pVal ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("");
+    }
+
+    function getSheetsForCampaigner(camp) {
+      return sheetsList
+        .filter(s => s.campaignerId === camp.id || (!s.campaignerId && (s.name || "").trim() === camp.name.trim()))
+        .sort((a, b) => (b.dateISO || "").localeCompare(a.dateISO || "") || (b.updatedAt || 0) - (a.updatedAt || 0));
+    }
+
+    function renderDirectoryView() {
+      populateFilterAndModalDropdowns();
+      const kw = (document.getElementById("dir-search-input").value || "").trim().toLowerCase();
+
+      const resetBtn = document.getElementById("btn-dir-reset-filter");
+      resetBtn.classList.toggle("hidden", !(dirTeamFilter || dirPosFilter || kw));
+
+      const filteredCamps = campaignersList.filter(c => {
+        if (dirTeamFilter === "__NONE__") {
+          if (c.teamId && teamsList.some(t => t.id === c.teamId)) return false;
+        } else if (dirTeamFilter && c.teamId !== dirTeamFilter) return false;
+
+        if (dirPosFilter === "__NONE__") {
+          if (c.positionId && positionsList.some(p => p.id === c.positionId)) return false;
+        } else if (dirPosFilter && c.positionId !== dirPosFilter) return false;
+
+        if (kw) {
+          const tName = getTeamName(c.teamId).toLowerCase();
+          const pName = getPosName(c.positionId).toLowerCase();
+          const hit = (c.name || "").toLowerCase().includes(kw) ||
+                      (c.memo || "").toLowerCase().includes(kw) ||
+                      tName.includes(kw) || pName.includes(kw);
+          if (!hit) return false;
+        }
+        return true;
+      });
+
+      const tScope = dirTeamFilter === "__NONE__" ? "소속팀 미지정" : (getTeamName(dirTeamFilter) || "전체 소속팀");
+      const pScope = dirPosFilter === "__NONE__" ? "직급 미지정" : (getPosName(dirPosFilter) || "전체 직급");
+      document.getElementById("dir-scope-title").textContent = `${tScope} · ${pScope} 누적 실적 요약`;
+
+      const unfiltered = !dirTeamFilter && !dirPosFilter && !kw;
+      const campIdSet = new Set(filteredCamps.map(c => c.id));
+      const campNameSet = new Set(filteredCamps.map(c => c.name.trim()));
+
+      const targetSheets = unfiltered
+        ? sheetsList
+        : sheetsList.filter(s => (s.campaignerId && campIdSet.has(s.campaignerId)) || (!s.campaignerId && campNameSet.has((s.name || "").trim())));
+
+      let sumC = 0, sumS = 0, sumP = 0, sumCl = 0, sumSales = 0;
+      targetSheets.forEach(sh => {
+        const t = computeSheetTotals(sh);
+        sumC += t.contact; sumS += t.stop; sumP += t.presentation; sumCl += t.close; sumSales += t.sales;
+      });
+
+      const pct = (n, d) => d > 0 ? `${((n / d) * 100).toFixed(1)}%` : "0%";
+      document.getElementById("kpi-dir-camps").textContent = filteredCamps.length;
+      document.getElementById("kpi-dir-sheets").textContent = targetSheets.length;
+      document.getElementById("kpi-dir-contact").textContent = sumC.toLocaleString();
+      document.getElementById("kpi-dir-stop").textContent = sumS.toLocaleString();
+      document.getElementById("kpi-dir-stop-rate").textContent = `스탑률 ${pct(sumS, sumC)}`;
+      document.getElementById("kpi-dir-pt").textContent = sumP.toLocaleString();
+      document.getElementById("kpi-dir-pt-rate").textContent = `PT율 ${pct(sumP, sumS)}`;
+      document.getElementById("kpi-dir-close").textContent = sumCl.toLocaleString();
+      document.getElementById("kpi-dir-close-rate").textContent = `클로즈율 ${pct(sumCl, sumP)}`;
+      document.getElementById("kpi-dir-sales").textContent = sumSales.toLocaleString();
+      document.getElementById("kpi-dir-sales-rate").textContent = `최종 성사율 ${pct(sumSales, sumC)}`;
+
+      const container = document.getElementById("camp-cards-container");
+      if (campaignersList.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="grid-column:1 / -1; text-align:center; padding:40px 20px;">
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">아직 등록된 캠페이너가 없습니다</div>
+            <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:16px;">소속팀과 직급을 선택해 캠페이너를 등록하면 개인별 시트 보관함과 누적 통계가 자동 생성됩니다.</div>
+            <button type="button" id="btn-empty-register" class="btn btn-primary">+ 첫 캠페이너 등록하기</button>
+          </div>
+        `;
+        document.getElementById("btn-empty-register")?.addEventListener("click", () => openCampaignerModal(null));
+        return;
+      }
+
+      if (filteredCamps.length === 0) {
+        container.innerHTML = `<div class="card" style="grid-column:1 / -1; text-align:center; padding:32px; color:var(--text-sub); font-size:13px;">조건에 일치하는 캠페이너가 없습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredCamps.map(camp => {
+        const mySheets = getSheetsForCampaigner(camp);
+        let c = 0, s = 0, p = 0, cl = 0, sales = 0;
+        mySheets.forEach(sh => {
+          const t = computeSheetTotals(sh);
+          c += t.contact; s += t.stop; p += t.presentation; cl += t.close; sales += t.sales;
+        });
+        const tName = getTeamName(camp.teamId);
+        const pName = getPosName(camp.positionId);
+        const latest = mySheets[0]?.date || "작성 시트 없음";
+
+        return `
+          <div class="camp-card" data-open-detail="${escapeHtml(camp.id)}">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div class="camp-avatar">${escapeHtml(camp.name.slice(0, 1))}</div>
+                <div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                    <strong style="font-size:16px; font-weight:800;">${escapeHtml(camp.name)}</strong>
+                    <span class="badge-pill ${tName ? "badge-team" : "badge-unassigned"}">${escapeHtml(tName || "소속팀 미지정")}</span>
+                    <span class="badge-pill ${pName ? "badge-pos" : "badge-unassigned"}">${escapeHtml(pName || "직급 미지정")}</span>
+                  </div>
+                  <div style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">
+                    보관 시트 <strong>${mySheets.length}장</strong> · 최근 작성: ${escapeHtml(latest)}
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline" data-write-for="${escapeHtml(camp.id)}">✏️ 시트 작성</button>
+            </div>
+
+            <div class="mini-stat-row">
+              <div class="mini-stat-box">
+                <div style="font-size:10px; font-weight:700; color:var(--text-sub);">Contact</div>
+                <div style="font-size:14px; font-weight:800; margin-top:2px;">${c}</div>
+              </div>
+              <div class="mini-stat-box">
+                <div style="font-size:10px; font-weight:700; color:#1d4ed8;">Stop</div>
+                <div style="font-size:14px; font-weight:800; margin-top:2px;">${s}</div>
+              </div>
+              <div class="mini-stat-box">
+                <div style="font-size:10px; font-weight:700; color:#4338ca;">PT</div>
+                <div style="font-size:14px; font-weight:800; margin-top:2px;">${p}</div>
+              </div>
+              <div class="mini-stat-box">
+                <div style="font-size:10px; font-weight:700; color:#6d28d9;">Close</div>
+                <div style="font-size:14px; font-weight:800; margin-top:2px;">${cl}</div>
+              </div>
+              <div class="mini-stat-box sales">
+                <div style="font-size:10px; font-weight:800; color:#065f46;">SALES</div>
+                <div style="font-size:14px; font-weight:800; color:#065f46; margin-top:2px;">${sales}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDetailView() {
+      const camp = campaignersList.find(c => c.id === detailCampaignerId);
+      if (!camp) {
+        switchView("directory");
+        return;
+      }
+
+      const tName = getTeamName(camp.teamId);
+      const pName = getPosName(camp.positionId);
+      document.getElementById("detail-camp-name").textContent = camp.name;
+      const tBadge = document.getElementById("detail-camp-team");
+      tBadge.textContent = tName || "소속팀 미지정";
+      tBadge.className = `badge-pill ${tName ? "badge-team" : "badge-unassigned"}`;
+
+      const pBadge = document.getElementById("detail-camp-pos");
+      pBadge.textContent = pName || "직급 미지정";
+      pBadge.className = `badge-pill ${pName ? "badge-pos" : "badge-unassigned"}`;
+
+      document.getElementById("detail-camp-memo").textContent = camp.memo || "등록된 메모가 없습니다.";
+
+      // 기간 필터 적용
+      document.querySelectorAll("#detail-period-pills .period-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-period") === detailPeriod);
+      });
+      document.getElementById("detail-custom-dates").classList.toggle("hidden", detailPeriod !== "custom");
+
+      const todayISO = getTodayISO();
+      const allMySheets = getSheetsForCampaigner(camp);
+      const filteredSheets = allMySheets.filter(sh => {
+        const d = sh.dateISO || sheetDateToISO(sh.date);
+        if (detailPeriod === "today") return d === todayISO;
+        if (detailPeriod === "week") {
+          const diff = (new Date(todayISO) - new Date(d)) / 86400000;
+          return diff >= 0 && diff <= 7;
+        }
+        if (detailPeriod === "month") return d.slice(0, 7) === todayISO.slice(0, 7);
+        if (detailPeriod === "custom") {
+          const s = document.getElementById("detail-date-start").value || "2000-01-01";
+          const e = document.getElementById("detail-date-end").value || "2099-12-31";
+          return d >= s && d <= e;
+        }
+        return true;
+      });
+
+      let sumC = 0, sumS = 0, sumP = 0, sumCl = 0, sumSales = 0;
+      const hourlyMap = {};
+      TIME_SLOTS.forEach(sl => { hourlyMap[sl] = { c: 0, s: 0, p: 0, cl: 0 }; });
+
+      filteredSheets.forEach(sh => {
+        const t = computeSheetTotals(sh);
+        sumC += t.contact; sumS += t.stop; sumP += t.presentation; sumCl += t.close; sumSales += t.sales;
+        TIME_SLOTS.forEach(sl => {
+          const r = sh.rows?.[sl];
+          if (r) {
+            hourlyMap[sl].c += Number(r.contact) || 0;
+            hourlyMap[sl].s += Number(r.stop) || 0;
+            hourlyMap[sl].p += Number(r.presentation) || 0;
+            hourlyMap[sl].cl += Number(r.close) || 0;
+          }
+        });
+      });
+
+      const pct = (n, d) => d > 0 ? `${((n / d) * 100).toFixed(1)}%` : "0%";
+      document.getElementById("det-kpi-sheets").textContent = filteredSheets.length;
+      document.getElementById("det-kpi-contact").textContent = sumC;
+      document.getElementById("det-kpi-avg-c").textContent = `시트당 평균 ${filteredSheets.length ? (sumC / filteredSheets.length).toFixed(1) : 0}`;
+      document.getElementById("det-kpi-stop").textContent = sumS;
+      document.getElementById("det-kpi-rate-s").textContent = `스탑률 ${pct(sumS, sumC)}`;
+      document.getElementById("det-kpi-pt").textContent = sumP;
+      document.getElementById("det-kpi-rate-p").textContent = `PT율 ${pct(sumP, sumS)}`;
+      document.getElementById("det-kpi-close").textContent = sumCl;
+      document.getElementById("det-kpi-rate-cl").textContent = `클로즈율 ${pct(sumCl, sumP)}`;
+      document.getElementById("det-kpi-sales").textContent = sumSales;
+      document.getElementById("det-kpi-rate-sales").textContent = `성사율 ${pct(sumSales, sumC)}`;
+
+      // 시간대별 차트 렌더링
+      const maxHourC = Math.max(1, ...TIME_SLOTS.map(sl => hourlyMap[sl].c));
+      document.getElementById("detail-hourly-chart").innerHTML = TIME_SLOTS.map(sl => {
+        const h = hourlyMap[sl];
+        const w = Math.round((h.c / maxHourC) * 100);
+        return `
+          <div class="hourly-bar-row">
+            <strong style="color:var(--text-main);">${sl}</strong>
+            <div class="bar-track"><div class="bar-fill" style="width:${w}%;"></div></div>
+            <div style="text-align:right; font-size:11px; color:var(--text-sub);">
+              C <strong>${h.c}</strong> · S <strong>${h.s}</strong> · P <strong>${h.p}</strong> · CL <strong>${h.cl}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 보관 시트 목록 렌더링
+      const listEl = document.getElementById("detail-sheets-list");
+      if (filteredSheets.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:30px 10px; font-size:12.5px; color:var(--text-sub);">해당 기간에 보관된 콜백 시트가 없습니다.</div>`;
+      } else {
+        listEl.innerHTML = filteredSheets.map(sh => {
+          const t = computeSheetTotals(sh);
+          return `
+            <div class="archive-item">
+              <div>
+                <div style="font-size:13.5px; font-weight:800;">
+                  📅 ${escapeHtml(sh.date)}
+                  <span style="font-weight:600; color:var(--text-sub); margin-left:6px;">${escapeHtml(sh.fieldSite || "필드 사이트 미입력")}</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">
+                  Contact <strong>${t.contact}</strong> · Stop <strong>${t.stop}</strong> · PT <strong>${t.presentation}</strong> · Close <strong>${t.close}</strong> ·
+                  <span style="color:var(--emerald); font-weight:800;">SALES ${t.sales}</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-outline" data-sheet-load="${escapeHtml(sh.sheetId)}">열기/수정</button>
+                <button type="button" class="btn btn-subtle" data-sheet-preview="${escapeHtml(sh.sheetId)}">🖼️ 미리보기</button>
+                <button type="button" class="btn btn-danger-soft" data-sheet-del="${escapeHtml(sh.sheetId)}">삭제</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. 소속팀 · 직급 마스터 관리 모달 렌더링 & CRUD
+    // -----------------------------------------------------------------------
+    function renderMasterModal() {
+      document.getElementById("master-cnt-teams").textContent = teamsList.length;
+      document.getElementById("master-cnt-positions").textContent = positionsList.length;
+
+      document.getElementById("master-tab-teams").classList.toggle("active", activeMasterTab === "teams");
+      document.getElementById("master-tab-positions").classList.toggle("active", activeMasterTab === "positions");
+
+      const inp = document.getElementById("input-master-new");
+      inp.placeholder = activeMasterTab === "teams"
+        ? "새 소속팀 이름 입력 (예: 창원팀, 대구 1팀)"
+        : "새 직급 이름 입력 (예: 트레이니, 부팀장)";
+
+      const list = activeMasterTab === "teams" ? teamsList : positionsList;
+      const key = activeMasterTab === "teams" ? "teamId" : "positionId";
+      const wrap = document.getElementById("master-list-container");
+
+      if (list.length === 0) {
+        wrap.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-sub); font-size:12.5px;">등록된 항목이 없습니다. 위 입력창에서 추가해 주세요.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map((item, idx) => {
+        const cnt = campaignersList.filter(c => c[key] === item.id).length;
+        if (inlineEditMasterId === item.id) {
+          return `
+            <div class="master-item-row" style="background:var(--primary-soft); border-color:#7dd3fc;">
+              <input type="text" class="text-input" id="master-edit-inp-${escapeHtml(item.id)}" value="${escapeHtml(item.name)}" style="background:#fff;" />
+              <div style="display:flex; gap:5px; flex-shrink:0;">
+                <button type="button" class="btn btn-primary" data-m-save="${escapeHtml(item.id)}">저장</button>
+                <button type="button" class="btn btn-outline" data-m-cancel="1">취소</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="master-item-row">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="display:flex; flex-direction:column; gap:2px;">
+                <button type="button" class="step-mini-btn" style="height:16px; font-size:9px;" data-m-up="${escapeHtml(item.id)}" ${idx === 0 ? "disabled" : ""}>▲</button>
+                <button type="button" class="step-mini-btn" style="height:16px; font-size:9px;" data-m-down="${escapeHtml(item.id)}" ${idx === list.length - 1 ? "disabled" : ""}>▼</button>
+              </div>
+              <strong style="font-size:14px;">${escapeHtml(item.name)}</strong>
+              <span class="count-chip">${cnt}명</span>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="btn btn-subtle" data-m-edit="${escapeHtml(item.id)}">이름 수정</button>
+              <button type="button" class="btn btn-danger-soft" data-m-del="${escapeHtml(item.id)}">삭제</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. 비동기 Firebase 연동 (초기 화면을 절대 블로킹하지 않음)
+    // -----------------------------------------------------------------------
+    function setSyncBadge(stateMode, label) {
+      const pill = document.getElementById("sync-status-pill");
+      const txt = document.getElementById("sync-status-text");
+      if (!pill || !txt) return;
+      pill.className = "sync-pill";
+      if (stateMode === "saving") pill.classList.add("saving");
+      if (stateMode === "local") pill.classList.add("local");
+      txt.textContent = label;
+    }
+
+    async function connectFirebaseInBackground() {
+      try {
+        const rawConfig =
+          (typeof __firebase_config !== "undefined" && __firebase_config)
+            ? JSON.parse(__firebase_config)
+            : FIREBASE_CONFIG;
+
+        if (!rawConfig || !rawConfig.apiKey) {
+          setSyncBadge("local", "로컬 자동 저장");
+          return;
+        }
+
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+        ]);
+        firestoreModule = fsMod;
+
+        const app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(rawConfig);
+        auth = authMod.getAuth(app);
+        db = fsMod.getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await authMod.signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await authMod.signInAnonymously(auth);
+        }
+
+        authMod.onAuthStateChanged(auth, async (user) => {
+          currentUser = user;
+          if (!user) return;
+          setSyncBadge("online", "클라우드 실시간 연동");
+          await seedFirestoreMastersIfNeeded();
+          subscribeAllCollections();
+        });
+      } catch (err) {
+        console.warn("백그라운드 클라우드 연결 폴백(로컬 저장 유지):", err);
+        setSyncBadge("local", "로컬 자동 저장");
+      }
+    }
+
+    async function seedFirestoreMastersIfNeeded() {
+      if (!db || !currentUser || !firestoreModule) return;
+      const { doc, getDoc, setDoc } = firestoreModule;
+      const metaRef = doc(db, "artifacts", appId, "public", "data", "meta", "seed_v3");
+      const snap = await getDoc(metaRef);
+      if (snap.exists()) return;
+
+      for (const t of teamsList) {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "teams", t.id), t);
+      }
+      for (const p of positionsList) {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "positions", p.id), p);
+      }
+      await setDoc(metaRef, { seededAt: Date.now() });
+    }
+
+    function subscribeAllCollections() {
+      if (!db || !currentUser || !firestoreModule) return;
+      const { collection, onSnapshot } = firestoreModule;
+
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "teams"),
+        (snap) => {
+          const arr = [];
+          snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+          if (arr.length > 0) {
+            teamsList = arr.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+            refreshAllViews();
+          }
+        },
+        (err) => console.error("teams 구독 오류:", err)
+      );
+
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "positions"),
+        (snap) => {
+          const arr = [];
+          snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+          if (arr.length > 0) {
+            positionsList = arr.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+            refreshAllViews();
+          }
+        },
+        (err) => console.error("positions 구독 오류:", err)
+      );
+
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "campaigners"),
+        (snap) => {
+          const arr = [];
+          snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+          campaignersList = arr.sort((a, b) => (a.name || "").localeCompare(b.name || "", "ko-KR"));
+          refreshAllViews();
+        },
+        (err) => console.error("campaigners 구독 오류:", err)
+      );
+
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "sheets"),
+        (snap) => {
+          const arr = [];
+          snap.forEach(d => arr.push(normalizeSheet({ sheetId: d.id, ...d.data() })));
+          sheetsList = arr.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          refreshAllViews();
+        },
+        (err) => console.error("sheets 구독 오류:", err)
+      );
+    }
+
+    async function persistSheetToCloud(sheetObj, showMsg = false) {
+      upsertSheetInMemory(sheetObj);
+      saveLocalBackup();
+
+      if (db && currentUser && firestoreModule) {
+        try {
+          setSyncBadge("saving", "저장 중...");
+          const { doc, setDoc } = firestoreModule;
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "sheets", sheetObj.sheetId), {
+            ...sheetObj,
+            authorUid: currentUser.uid
+          });
+          setSyncBadge("online", "클라우드 실시간 연동");
+          if (showMsg) showToast("콜백 시트가 보관함에 안전하게 저장되었습니다.");
+        } catch (err) {
+          console.error("시트 클라우드 저장 실패:", err);
+          setSyncBadge("local", "로컬 백업됨");
+        }
+      } else if (showMsg) {
+        showToast("콜백 시트가 보관함에 저장되었습니다.");
+      }
+    }
+
+    async function saveCollectionDoc(colName, id, payload) {
+      saveLocalBackup();
+      if (db && currentUser && firestoreModule) {
+        const { doc, setDoc } = firestoreModule;
+        await setDoc(doc(db, "artifacts", appId, "public", "data", colName, id), payload);
+      }
+    }
+
+    async function deleteCollectionDoc(colName, id) {
+      saveLocalBackup();
+      if (db && currentUser && firestoreModule) {
+        const { doc, deleteDoc } = firestoreModule;
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", colName, id));
+      }
+    }
+
+    function refreshAllViews() {
+      saveLocalBackup();
+      renderCampaignerSelectOptions();
+      renderMasterModal();
+      if (activeView === "directory") renderDirectoryView();
+      if (activeView === "detail") renderDetailView();
+    }
+
+    // -----------------------------------------------------------------------
+    // 13. 모달 / 뷰 전환 / 토스트 유틸리티 & 이벤트 바인딩
+    // -----------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(message) {
+      const wrap = document.getElementById("toast-wrap");
+      document.getElementById("toast-box").textContent = message;
+      wrap.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => wrap.classList.remove("show"), 2400);
+    }
+
+    function openModal(id) {
+      document.getElementById(id)?.classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove("active");
+    }
+
+    function askConfirm(title, desc, onOk) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-desc").textContent = desc;
+      confirmAction = onOk;
+      openModal("modal-confirm");
+    }
+
+    function switchView(viewName) {
+      activeView = viewName;
+      document.getElementById("view-sheet").classList.toggle("hidden", viewName !== "sheet");
+      document.getElementById("view-directory").classList.toggle("hidden", viewName !== "directory");
+      document.getElementById("view-detail").classList.toggle("hidden", viewName !== "detail");
+
+      document.getElementById("tab-btn-sheet").classList.toggle("active", viewName === "sheet");
+      document.getElementById("tab-btn-directory").classList.toggle("active", viewName === "directory" || viewName === "detail");
+
+      if (viewName === "sheet") {
+        renderSheetAndControls();
+        setTimeout(updateSheetScale, 20);
+      } else if (viewName === "directory") {
+        renderDirectoryView();
+      } else if (viewName === "detail") {
+        renderDetailView();
+      }
+    }
+
+    function selectCampaignerOnSheet(campId, targetDateISO = currentSheet.dateISO) {
+      if (!campId) {
+        currentSheet.campaignerId = "";
+        renderSheetAndControls();
+        return;
+      }
+      const camp = campaignersList.find(c => c.id === campId);
+      if (!camp) return;
+
+      // 해당 캠페이너의 동일 날짜 시트가 이미 보관함에 있으면 자동 로드
+      const existing = sheetsList.find(s => s.campaignerId === camp.id && (s.dateISO || sheetDateToISO(s.date)) === targetDateISO);
+      if (existing) {
+        currentSheet = normalizeSheet(JSON.parse(JSON.stringify(existing)));
+        showToast(`${camp.name} 캠페이너의 ${currentSheet.date} 시트를 불러왔습니다.`);
+      } else {
+        // 현재 작성 중이던 시트가 비어 있으면 이름만 연동, 아니면 새 시트 생성
+        const curTotals = computeSheetTotals(currentSheet);
+        if (!currentSheet.campaignerId && (curTotals.contact > 0 || currentSheet.fieldSite)) {
+          currentSheet.campaignerId = camp.id;
+          currentSheet.name = camp.name;
+        } else {
+          currentSheet = createBlankSheet({
+            campaignerId: camp.id,
+            name: camp.name,
+            dateISO: targetDateISO,
+            date: isoToSheetDate(targetDateISO)
+          });
+        }
+        scheduleAutoSave();
+      }
+      undoStack = [];
+      renderSheetAndControls();
+    }
+
+    function openCampaignerModal(campObj = null) {
+      editingCampaignerId = campObj ? campObj.id : null;
+      document.getElementById("camp-modal-title").textContent = campObj ? "캠페이너 정보 수정" : "새 캠페이너 등록";
+      document.getElementById("camp-input-name").value = campObj ? campObj.name : "";
+      document.getElementById("camp-input-memo").value = campObj ? (campObj.memo || "") : "";
+      populateFilterAndModalDropdowns(campObj?.teamId || "", campObj?.positionId || "");
+      openModal("modal-campaigner");
+    }
+
+    function bindAllEvents() {
+      // 상단 탭 전환
+      document.getElementById("tab-btn-sheet").addEventListener("click", () => switchView("sheet"));
+      document.getElementById("tab-btn-directory").addEventListener("click", () => switchView("directory"));
+
+      // 상단 완성본 미리보기 / 이미지 저장 / 카톡 공유
+      document.getElementById("btn-top-preview").addEventListener("click", openPreviewModalWithCapture);
+      document.getElementById("btn-top-download").addEventListener("click", triggerDirectDownload);
+      document.getElementById("btn-top-kakao").addEventListener("click", triggerKakaoShare);
+
+      // 미리보기 모달 내부 액션
+      document.getElementById("btn-close-preview").addEventListener("click", () => closeModal("modal-preview"));
+      document.getElementById("btn-preview-kakao").addEventListener("click", async () => {
+        if (lastCapturedFile && navigator.canShare && navigator.canShare({ files: [lastCapturedFile] })) {
+          try {
+            await navigator.share({ files: [lastCapturedFile], title: "Perpect Union Call Back Sheet" });
+          } catch (_) {}
+        } else {
+          showToast("모바일 기기에서 바로 카톡 공유가 열리며, PC에서는 [클립보드 이미지 복사]를 이용해 주세요.");
+        }
+      });
+      document.getElementById("btn-preview-copy").addEventListener("click", async () => {
+        if (lastCapturedBlob && navigator.clipboard && window.ClipboardItem) {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": lastCapturedBlob })]);
+            showToast("이미지가 복사되었습니다! 카카오톡 채팅창에 붙여넣기(Ctrl+V) 하세요.");
+            return;
+          } catch (_) {}
+        }
+        showToast("이 환경에서는 [PNG 이미지 다운로드] 버튼을 눌러 저장해 주세요.");
+      });
+
+      // 캠페이너 선택 및 빠른 등록 / 보관함 이동
+      document.getElementById("sheet-camp-select").addEventListener("change", (e) => {
+        selectCampaignerOnSheet(e.target.value);
+      });
+      document.getElementById("btn-quick-add-camp").addEventListener("click", () => openCampaignerModal(null));
+      document.getElementById("btn-dir-add-camp").addEventListener("click", () => openCampaignerModal(null));
+      document.getElementById("btn-goto-my-vault").addEventListener("click", () => {
+        if (currentSheet.campaignerId) {
+          detailCampaignerId = currentSheet.campaignerId;
+          switchView("detail");
+        }
+      });
+
+      // 날짜 피커 & 수동 저장 & 새 시트 초기화
+      document.getElementById("sheet-date-picker").addEventListener("change", (e) => {
+        const iso = e.target.value || getTodayISO();
+        currentSheet.dateISO = iso;
+        currentSheet.date = isoToSheetDate(iso);
+        if (currentSheet.campaignerId) {
+          selectCampaignerOnSheet(currentSheet.campaignerId, iso);
+        } else {
+          renderSheetAndControls();
+          scheduleAutoSave();
+        }
+      });
+
+      document.getElementById("btn-save-sheet-now").addEventListener("click", () => {
+        persistSheetToCloud(currentSheet, true);
+      });
+
+      document.getElementById("btn-reset-new-sheet").addEventListener("click", () => {
+        askConfirm("새 빈 시트를 열까요?", "현재 작성 중인 시트는 보관함에 자동 저장되며, 새로운 빈 콜백 시트를 시작합니다.", () => {
+          const camp = campaignersList.find(c => c.id === currentSheet.campaignerId);
+          currentSheet = createBlankSheet({
+            campaignerId: camp ? camp.id : "",
+            name: camp ? camp.name : "",
+            dateISO: getTodayISO()
+          });
+          undoStack = [];
+          if (autoTimeEnabled) selectedSlotIndex = detectCurrentSlotIndex();
+          renderSheetAndControls();
+          showToast("새 콜백 시트가 준비되었습니다.");
+        });
+      });
+
+      // 시간대 선택 (패널 칩 + 시트 표 행 클릭)
+      document.getElementById("slot-chips-container").addEventListener("click", (e) => {
+        const chip = e.target.closest("button[data-chip-idx]");
+        if (!chip) return;
+        selectedSlotIndex = parseInt(chip.getAttribute("data-chip-idx"), 10);
+        autoTimeEnabled = false;
+        renderSheetAndControls();
+      });
+
+      document.getElementById("sheet-timetable-tbody").addEventListener("click", (e) => {
+        if (e.target.tagName === "INPUT") return;
+        const tr = e.target.closest("tr[data-slot-idx]");
+        if (!tr) return;
+        selectedSlotIndex = parseInt(tr.getAttribute("data-slot-idx"), 10);
+        autoTimeEnabled = false;
+        renderSheetAndControls();
+      });
+
+      document.getElementById("btn-toggle-autotime").addEventListener("click", () => {
+        autoTimeEnabled = !autoTimeEnabled;
+        if (autoTimeEnabled) {
+          selectedSlotIndex = detectCurrentSlotIndex();
+          showToast(`현재 시각 기준 시간대(${TIME_SLOTS[selectedSlotIndex]})로 자동 설정되었습니다.`);
+        }
+        renderSheetAndControls();
+      });
+
+      // 5단계 원터치 순차 누적 체크 버튼 & 취소 & 미세 조정
+      document.querySelectorAll("button[data-funnel]").forEach(btn => {
+        btn.addEventListener("click", () => handleSequentialCheck(btn.getAttribute("data-funnel")));
+      });
+      document.getElementById("btn-undo-check").addEventListener("click", handleUndoCheck);
+
+      document.querySelectorAll("button[data-adj-field]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const field = btn.getAttribute("data-adj-field");
+          const delta = parseInt(btn.getAttribute("data-adj-delta"), 10);
+          handleFineAdjust(field, delta);
+        });
+      });
+
+      // 시트 내 모든 직접 입력 필드 실시간 양방향 바인딩
+      const bindSheetInput = (id, prop) => {
+        document.getElementById(id).addEventListener("input", (e) => {
+          currentSheet[prop] = e.target.value;
+          if (prop === "date") currentSheet.dateISO = sheetDateToISO(e.target.value);
+          scheduleAutoSave();
+        });
+      };
+      bindSheetInput("sheet-input-name", "name");
+      bindSheetInput("sheet-input-site", "fieldSite");
+      bindSheetInput("sheet-input-date", "date");
+      bindSheetInput("sheet-input-members", "fieldMembers");
+      bindSheetInput("sheet-input-theme", "theme");
+      bindSheetInput("sheet-input-goals", "goals");
+      bindSheetInput("sheet-input-good", "goodPoints");
+      bindSheetInput("sheet-input-improve", "improvements");
+      bindSheetInput("sheet-input-note", "note");
+
+      // Objection 입력 및 체크리스트 토글
+      document.getElementById("sheet-timetable-tbody").addEventListener("input", (e) => {
+        const inp = e.target.closest("input[data-obj-idx]");
+        if (!inp) return;
+        const idx = parseInt(inp.getAttribute("data-obj-idx"), 10);
+        currentSheet.rows[TIME_SLOTS[idx]].objection = inp.value;
+        scheduleAutoSave();
+      });
+
+      document.getElementById("sheet-checklist-tbody").addEventListener("click", (e) => {
+        const tr = e.target.closest("tr[data-check-key]");
+        if (!tr) return;
+        const key = tr.getAttribute("data-check-key");
+        currentSheet.checklist[key] = !currentSheet.checklist[key];
+        renderSheetAndControls();
+        scheduleAutoSave();
+      });
+
+      // 소속팀 · 직급 마스터 관리 모달 이벤트
+      const openMaster = (tab = "teams") => {
+        activeMasterTab = tab;
+        inlineEditMasterId = null;
+        renderMasterModal();
+        openModal("modal-master");
+      };
+      document.getElementById("btn-open-master").addEventListener("click", () => openMaster("teams"));
+      document.getElementById("btn-dir-master").addEventListener("click", () => openMaster("teams"));
+      document.getElementById("btn-jump-team-master").addEventListener("click", () => openMaster("teams"));
+      document.getElementById("btn-jump-pos-master").addEventListener("click", () => openMaster("positions"));
+      document.getElementById("btn-close-master").addEventListener("click", () => closeModal("modal-master"));
+      document.getElementById("btn-done-master").addEventListener("click", () => {
+        closeModal("modal-master");
+        populateFilterAndModalDropdowns();
+      });
+
+      document.getElementById("master-tab-teams").addEventListener("click", () => {
+        activeMasterTab = "teams";
+        inlineEditMasterId = null;
+        renderMasterModal();
+      });
+      document.getElementById("master-tab-positions").addEventListener("click", () => {
+        activeMasterTab = "positions";
+        inlineEditMasterId = null;
+        renderMasterModal();
+      });
+
+      document.getElementById("form-master-add").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("input-master-new");
+        const name = inp.value.trim();
+        if (!name) return;
+        const list = activeMasterTab === "teams" ? teamsList : positionsList;
+        if (list.some(x => x.name.toLowerCase() === name.toLowerCase())) {
+          showToast("이미 등록된 이름입니다.");
+          return;
+        }
+        const item = {
+          id: `${activeMasterTab === "teams" ? "team" : "pos"}_${Date.now()}`,
+          name,
+          order: list.length
+        };
+        list.push(item);
+        inp.value = "";
+        refreshAllViews();
+        await saveCollectionDoc(activeMasterTab, item.id, item);
+        showToast(`'${name}' 항목이 추가되었습니다.`);
+      });
+
+      document.getElementById("master-list-container").addEventListener("click", async (e) => {
+        const list = activeMasterTab === "teams" ? teamsList : positionsList;
+        const editBtn = e.target.closest("button[data-m-edit]");
+        if (editBtn) {
+          inlineEditMasterId = editBtn.getAttribute("data-m-edit");
+          renderMasterModal();
+          return;
+        }
+        if (e.target.closest("button[data-m-cancel]")) {
+          inlineEditMasterId = null;
+          renderMasterModal();
+          return;
+        }
+        const saveBtn = e.target.closest("button[data-m-save]");
+        if (saveBtn) {
+          const id = saveBtn.getAttribute("data-m-save");
+          const newName = (document.getElementById(`master-edit-inp-${id}`)?.value || "").trim();
+          if (!newName) return;
+          const target = list.find(x => x.id === id);
+          if (target) {
+            target.name = newName;
+            inlineEditMasterId = null;
+            refreshAllViews();
+            await saveCollectionDoc(activeMasterTab, id, target);
+            showToast(`'${newName}'(으)로 수정되어 전체 캠페이너에 반영되었습니다.`);
+          }
+          return;
+        }
+        const upBtn = e.target.closest("button[data-m-up]");
+        const downBtn = e.target.closest("button[data-m-down]");
+        if (upBtn || downBtn) {
+          const id = (upBtn || downBtn).getAttribute(upBtn ? "data-m-up" : "data-m-down");
+          const idx = list.findIndex(x => x.id === id);
+          const swap = upBtn ? idx - 1 : idx + 1;
+          if (idx >= 0 && swap >= 0 && swap < list.length) {
+            [list[idx], list[swap]] = [list[swap], list[idx]];
+            list.forEach((it, i) => { it.order = i; });
+            refreshAllViews();
+            await Promise.all([
+              saveCollectionDoc(activeMasterTab, list[idx].id, list[idx]),
+              saveCollectionDoc(activeMasterTab, list[swap].id, list[swap])
+            ]);
+          }
+          return;
+        }
+        const delBtn = e.target.closest("button[data-m-del]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-m-del");
+          const target = list.find(x => x.id === id);
+          if (!target) return;
+          const key = activeMasterTab === "teams" ? "teamId" : "positionId";
+          const affected = campaignersList.filter(c => c[key] === id);
+          askConfirm(
+            `'${target.name}' 항목을 삭제할까요?`,
+            affected.length > 0
+              ? `소속된 캠페이너 ${affected.length}명의 정보가 '미지정'으로 변경됩니다.`
+              : "목록에서 즉시 삭제됩니다.",
+            async () => {
+              if (activeMasterTab === "teams") teamsList = teamsList.filter(x => x.id !== id);
+              else positionsList = positionsList.filter(x => x.id !== id);
+              for (const c of affected) {
+                c[key] = "";
+                await saveCollectionDoc("campaigners", c.id, c);
+              }
+              refreshAllViews();
+              await deleteCollectionDoc(activeMasterTab, id);
+              showToast("삭제되었습니다.");
+            }
+          );
+        }
+      });
+
+      // 캠페이너 등록/수정 폼 제출
+      document.getElementById("btn-close-camp-modal").addEventListener("click", () => closeModal("modal-campaigner"));
+      document.getElementById("btn-cancel-camp-modal").addEventListener("click", () => closeModal("modal-campaigner"));
+      document.getElementById("form-campaigner").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("camp-input-name").value.trim();
+        if (!name) return;
+        const teamId = document.getElementById("camp-select-team").value;
+        const positionId = document.getElementById("camp-select-pos").value;
+        const memo = document.getElementById("camp-input-memo").value.trim();
+
+        const isEdit = Boolean(editingCampaignerId);
+        const id = editingCampaignerId || `camp_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+        const payload = { id, name, teamId, positionId, memo, updatedAt: Date.now() };
+
+        const idx = campaignersList.findIndex(c => c.id === id);
+        if (idx >= 0) campaignersList[idx] = payload;
+        else campaignersList.push(payload);
+        campaignersList.sort((a, b) => a.name.localeCompare(b.name, "ko-KR"));
+
+        closeModal("modal-campaigner");
+        refreshAllViews();
+        await saveCollectionDoc("campaigners", id, payload);
+
+        if (!isEdit && activeView === "sheet") {
+          selectCampaignerOnSheet(id);
+        } else if (isEdit && currentSheet.campaignerId === id) {
+          currentSheet.name = name;
+          renderSheetAndControls();
+        }
+        showToast(isEdit ? "캠페이너 정보가 수정되었습니다." : `${name} 캠페이너가 등록되었습니다.`);
+      });
+
+      // 디렉토리 필터 & 카드 클릭
+      document.getElementById("dir-filter-team").addEventListener("change", (e) => {
+        dirTeamFilter = e.target.value;
+        renderDirectoryView();
+      });
+      document.getElementById("dir-filter-pos").addEventListener("change", (e) => {
+        dirPosFilter = e.target.value;
+        renderDirectoryView();
+      });
+      document.getElementById("dir-search-input").addEventListener("input", renderDirectoryView);
+      document.getElementById("btn-dir-reset-filter").addEventListener("click", () => {
+        dirTeamFilter = "";
+        dirPosFilter = "";
+        document.getElementById("dir-search-input").value = "";
+        renderDirectoryView();
+      });
+
+      document.getElementById("camp-cards-container").addEventListener("click", (e) => {
+        const writeBtn = e.target.closest("button[data-write-for]");
+        if (writeBtn) {
+          e.stopPropagation();
+          const campId = writeBtn.getAttribute("data-write-for");
+          switchView("sheet");
+          selectCampaignerOnSheet(campId, getTodayISO());
+          return;
+        }
+        const card = e.target.closest("div[data-open-detail]");
+        if (card) {
+          detailCampaignerId = card.getAttribute("data-open-detail");
+          switchView("detail");
+        }
+      });
+
+      // 상세 페이지 액션
+      document.getElementById("btn-detail-back").addEventListener("click", () => switchView("directory"));
+      document.getElementById("btn-detail-write-today").addEventListener("click", () => {
+        if (!detailCampaignerId) return;
+        switchView("sheet");
+        selectCampaignerOnSheet(detailCampaignerId, getTodayISO());
+      });
+      document.getElementById("btn-detail-edit-camp").addEventListener("click", () => {
+        const camp = campaignersList.find(c => c.id === detailCampaignerId);
+        if (camp) openCampaignerModal(camp);
+      });
+      document.getElementById("btn-detail-del-camp").addEventListener("click", () => {
+        const camp = campaignersList.find(c => c.id === detailCampaignerId);
+        if (!camp) return;
+        askConfirm(`'${camp.name}' 캠페이너를 삭제할까요?`, "캠페이너 프로필이 목록에서 삭제됩니다.", async () => {
+          campaignersList = campaignersList.filter(c => c.id !== camp.id);
+          if (currentSheet.campaignerId === camp.id) currentSheet.campaignerId = "";
+          switchView("directory");
+          refreshAllViews();
+          await deleteCollectionDoc("campaigners", camp.id);
+          showToast("캠페이너가 삭제되었습니다.");
+        });
+      });
+
+      document.getElementById("detail-period-pills").addEventListener("click", (e) => {
+        const pill = e.target.closest("button[data-period]");
+        if (!pill) return;
+        detailPeriod = pill.getAttribute("data-period");
+        renderDetailView();
+      });
+      document.getElementById("detail-date-start").addEventListener("change", renderDetailView);
+      document.getElementById("detail-date-end").addEventListener("change", renderDetailView);
+
+      document.getElementById("detail-sheets-list").addEventListener("click", async (e) => {
+        const loadBtn = e.target.closest("button[data-sheet-load]");
+        if (loadBtn) {
+          const target = sheetsList.find(s => s.sheetId === loadBtn.getAttribute("data-sheet-load"));
+          if (target) {
+            currentSheet = normalizeSheet(JSON.parse(JSON.stringify(target)));
+            switchView("sheet");
+            showToast(`${currentSheet.date} 시트를 불러왔습니다.`);
+          }
+          return;
+        }
+        const prevBtn = e.target.closest("button[data-sheet-preview]");
+        if (prevBtn) {
+          const target = sheetsList.find(s => s.sheetId === prevBtn.getAttribute("data-sheet-preview"));
+          if (target) {
+            currentSheet = normalizeSheet(JSON.parse(JSON.stringify(target)));
+            renderSheetAndControls();
+            await openPreviewModalWithCapture();
+          }
+          return;
+        }
+        const delBtn = e.target.closest("button[data-sheet-del]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-sheet-del");
+          askConfirm("이 콜백 시트를 삭제할까요?", "삭제한 시트는 복구할 수 없습니다.", async () => {
+            sheetsList = sheetsList.filter(s => s.sheetId !== id);
+            refreshAllViews();
+            await deleteCollectionDoc("sheets", id);
+            showToast("시트가 삭제되었습니다.");
+          });
+        }
+      });
+
+      // 확인 모달 버튼
+      document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
+        confirmAction = null;
+        closeModal("modal-confirm");
+      });
+      document.getElementById("btn-confirm-ok").addEventListener("click", async () => {
+        const fn = confirmAction;
+        confirmAction = null;
+        closeModal("modal-confirm");
+        if (typeof fn === "function") await fn();
+      });
+
+      // 화면 복귀 및 30초 주기로 실시간 시간대 자동 포커스 갱신
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && autoTimeEnabled) {
+          selectedSlotIndex = detectCurrentSlotIndex();
+          renderSheetAndControls();
+        }
+      });
+      setInterval(() => {
+        if (autoTimeEnabled) {
+          const nextIdx = detectCurrentSlotIndex();
+          if (nextIdx !== selectedSlotIndex) {
+            selectedSlotIndex = nextIdx;
+            renderSheetAndControls();
+          }
+        }
+      }, 30000);
+    }
+
+    // -----------------------------------------------------------------------
+    // 14. 부트스트랩: 0ms 즉시 렌더링 후 비동기 클라우드 연결
+    // -----------------------------------------------------------------------
+    function bootstrapApp() {
+      loadLocalBackup();
+      const todayISO = getTodayISO();
+      document.getElementById("detail-date-start").value = todayISO;
+      document.getElementById("detail-date-end").value = todayISO;
+
+      buildSheetStaticRows();
+      populateFilterAndModalDropdowns();
+      renderSheetAndControls();
+      initResizeObserver();
+      updateSheetScale();
+      bindAllEvents();
+
+      // UI는 이미 100% 렌더링된 상태에서 백그라운드로 Firebase 연결
+      connectFirebaseInBackground();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+</body>
+</html>
