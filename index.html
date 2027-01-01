@@ -1911,7 +1911,7 @@
         <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
           <div>
             <label for="camp-input-name" class="field-label">캠페이너 이름 <span style="color:var(--rose);">*</span></label>
-            <input id="camp-input-name" type="text" class="text-input" required placeholder="예: 이세민" />
+            <input id="camp-input-name" type="text" class="text-input" required placeholder="예: 홍길동" />
           </div>
 
           <div>
@@ -2011,17 +2011,9 @@
       { key: "objectionHandling", label: "Objection Handling" }
     ];
 
-    const DEFAULT_TEAMS = [
-      { id: "team_busan_1", name: "부산 1팀", order: 0 },
-      { id: "team_busan_2", name: "부산 2팀", order: 1 },
-      { id: "team_ulsan", name: "울산팀", order: 2 }
-    ];
+    const DEFAULT_TEAMS = [];
 
-    const DEFAULT_POSITIONS = [
-      { id: "pos_campaigner", name: "캠페이너", order: 0 },
-      { id: "pos_senior", name: "시니어 캠페이너", order: 1 },
-      { id: "pos_leader", name: "팀리더", order: 2 }
-    ];
+    const DEFAULT_POSITIONS = [];
 
     const LOCAL_CACHE_KEY = "pu_unicef_callback_v3_cache";
     const FIREBASE_CONFIG = {
