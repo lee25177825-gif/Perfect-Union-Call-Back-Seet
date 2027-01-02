@@ -2082,33 +2082,32 @@
     // -----------------------------------------------------------------------
     // 3. 바른 정(正) 획수 SVG 생성기 (명시적 width="22" height="22" viewBox="0 0 24 24")
     // -----------------------------------------------------------------------
-    function buildTallyHtml(count) {
-      const n = Math.max(0, parseInt(count, 10) || 0);
-      if (n === 0) return "";
-      const fullGroups = Math.floor(n / 5);
-      const rem = n % 5;
-      const groups = [];
-      for (let i = 0; i < fullGroups; i++) groups.push(5);
-      if (rem > 0) groups.push(rem);
+      function buildTallyHtml(count, redStrokes = []) {
+    const n = Math.max(0, parseInt(count, 10) || 0);
+    if (n === 0) return "";
+    const redSet = new Set(Array.isArray(redStrokes) ? redStrokes : []);
+    const fullGroups = Math.floor(n / 5);
+    const rem = n % 5;
+    const groups = [];
+    for (let i = 0; i < fullGroups; i++) groups.push(5);
+    if (rem > 0) groups.push(rem);
 
-      const svgs = groups.map(strokes => {
-        let paths = "";
-        // 1획: 상단 가로 (一)
-        if (strokes >= 1) paths += `<line x1="4" y1="5" x2="20" y2="5" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
-        // 2획: 중앙 세로 (丅)
-        if (strokes >= 2) paths += `<line x1="12" y1="5" x2="12" y2="20" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
-        // 3획: 우측 중간 가로 (上 자 형태 변형)
-        if (strokes >= 3) paths += `<line x1="12" y1="12" x2="19.5" y2="12" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
-        // 4획: 좌측 하단 세로
-        if (strokes >= 4) paths += `<line x1="6.5" y1="11.5" x2="6.5" y2="20" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
-        // 5획: 하단 가로 마감 (正 완성)
-        if (strokes >= 5) paths += `<line x1="3.5" y1="20" x2="20.5" y2="20" stroke="#111111" stroke-width="2.1" stroke-linecap="round"/>`;
+    const svgs = groups.map((strokes, gIdx) => {
+      const base = gIdx * 5;
+      const c = (offset) => redSet.has(base + offset) ? "#dc2626" : "#111111";
+      let paths = "";
+      if (strokes >= 1) paths += `<line x1="4" y1="5" x2="20" y2="5" stroke="${c(1)}" stroke-width="2.1" stroke-linecap="round"/>`;
+      if (strokes >= 2) paths += `<line x1="12" y1="5" x2="12" y2="20" stroke="${c(2)}" stroke-width="2.1" stroke-linecap="round"/>`;
+      if (strokes >= 3) paths += `<line x1="12" y1="12" x2="19.5" y2="12" stroke="${c(3)}" stroke-width="2.1" stroke-linecap="round"/>`;
+      if (strokes >= 4) paths += `<line x1="6.5" y1="11.5" x2="6.5" y2="20" stroke="${c(4)}" stroke-width="2.1" stroke-linecap="round"/>`;
+      if (strokes >= 5) paths += `<line x1="3.5" y1="20" x2="20.5" y2="20" stroke="${c(5)}" stroke-width="2.1" stroke-linecap="round"/>`;
 
-        return `<svg class="tally-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
-      }).join("");
+      return `<svg class="tally-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
+    }).join("");
 
-      return `<div class="tally-wrap">${svgs}</div>`;
-    }
+    return `<div class="tally-wrap">${svgs}</div>`;
+  }
+
 
     // -----------------------------------------------------------------------
     // 4. 애플리케이션 상태 구조 & 로컬 캐시 즉시 복원
@@ -2116,9 +2115,13 @@
     function createBlankSheet(overrides = {}) {
       const todayISO = overrides.dateISO || getTodayISO();
       const rows = {};
-      TIME_SLOTS.forEach(slot => {
-        rows[slot] = { contact: 0, stop: 0, presentation: 0, close: 0, objection: "" };
-      });
+          TIME_SLOTS.forEach(slot => {
+      rows[slot] = {
+        contact: 0, stop: 0, presentation: 0, close: 0, objection: "",
+        salesStrokes: { contact: [], stop: [], presentation: [], close: [] }
+      };
+    });
+
       const checklist = {};
       CHECKLIST_ITEMS.forEach(it => { checklist[it.key] = false; });
 
@@ -2163,13 +2166,21 @@
       if (raw?.rows) {
         TIME_SLOTS.forEach(slot => {
           if (raw.rows[slot]) {
-            base.rows[slot] = {
-              contact: Math.max(0, parseInt(raw.rows[slot].contact, 10) || 0),
-              stop: Math.max(0, parseInt(raw.rows[slot].stop, 10) || 0),
-              presentation: Math.max(0, parseInt(raw.rows[slot].presentation, 10) || 0),
-              close: Math.max(0, parseInt(raw.rows[slot].close, 10) || 0),
-              objection: raw.rows[slot].objection || ""
-            };
+                      const ss = raw.rows[slot].salesStrokes || {};
+          base.rows[slot] = {
+            contact: Math.max(0, parseInt(raw.rows[slot].contact, 10) || 0),
+            stop: Math.max(0, parseInt(raw.rows[slot].stop, 10) || 0),
+            presentation: Math.max(0, parseInt(raw.rows[slot].presentation, 10) || 0),
+            close: Math.max(0, parseInt(raw.rows[slot].close, 10) || 0),
+            objection: raw.rows[slot].objection || "",
+            salesStrokes: {
+              contact: Array.isArray(ss.contact) ? ss.contact : [],
+              stop: Array.isArray(ss.stop) ? ss.stop : [],
+              presentation: Array.isArray(ss.presentation) ? ss.presentation : [],
+              close: Array.isArray(ss.close) ? ss.close : []
+            }
+          };
+
           }
         });
       }
@@ -2367,10 +2378,12 @@
       // 11개 시간대 행 & 칩 업데이트
       TIME_SLOTS.forEach((slot, idx) => {
         const r = currentSheet.rows[slot] || { contact: 0, stop: 0, presentation: 0, close: 0, objection: "" };
-        document.getElementById(`cell-contact-${idx}`).innerHTML = buildTallyHtml(r.contact);
-        document.getElementById(`cell-stop-${idx}`).innerHTML = buildTallyHtml(r.stop);
-        document.getElementById(`cell-pt-${idx}`).innerHTML = buildTallyHtml(r.presentation);
-        document.getElementById(`cell-close-${idx}`).innerHTML = buildTallyHtml(r.close);
+              const ss = r.salesStrokes || {};
+      document.getElementById(`cell-contact-${idx}`).innerHTML = buildTallyHtml(r.contact, ss.contact);
+      document.getElementById(`cell-stop-${idx}`).innerHTML = buildTallyHtml(r.stop, ss.stop);
+      document.getElementById(`cell-pt-${idx}`).innerHTML = buildTallyHtml(r.presentation, ss.presentation);
+      document.getElementById(`cell-close-${idx}`).innerHTML = buildTallyHtml(r.close, ss.close);
+
 
         const objInput = document.querySelector(`input[data-obj-idx="${idx}"]`);
         if (objInput && document.activeElement !== objInput) {
@@ -2481,12 +2494,21 @@
         row.presentation += 1;
         row.close += 1;
       } else if (stage === "sales") {
-        row.contact += 1;
-        row.stop += 1;
-        row.presentation += 1;
-        row.close += 1;
-        currentSheet.sales += 1;
+      row.contact += 1;
+      row.stop += 1;
+      row.presentation += 1;
+      row.close += 1;
+      currentSheet.sales += 1;
+
+      if (!row.salesStrokes) {
+        row.salesStrokes = { contact: [], stop: [], presentation: [], close: [] };
       }
+      row.salesStrokes.contact.push(row.contact);
+      row.salesStrokes.stop.push(row.stop);
+      row.salesStrokes.presentation.push(row.presentation);
+      row.salesStrokes.close.push(row.close);
+    }
+
 
       renderSheetAndControls();
       scheduleAutoSave();
@@ -2505,17 +2527,23 @@
       showToast("방금 체크한 내역을 되돌렸습니다.");
     }
 
-    function handleFineAdjust(field, delta) {
-      pushUndoSnapshot();
-      const slot = TIME_SLOTS[selectedSlotIndex];
-      if (field === "sales") {
-        currentSheet.sales = Math.max(0, currentSheet.sales + delta);
-      } else {
-        currentSheet.rows[slot][field] = Math.max(0, (currentSheet.rows[slot][field] || 0) + delta);
+      function handleFineAdjust(field, delta) {
+    pushUndoSnapshot();
+    const slot = TIME_SLOTS[selectedSlotIndex];
+    if (field === "sales") {
+      currentSheet.sales = Math.max(0, currentSheet.sales + delta);
+    } else {
+      const nextVal = Math.max(0, (currentSheet.rows[slot][field] || 0) + delta);
+      currentSheet.rows[slot][field] = nextVal;
+      if (currentSheet.rows[slot].salesStrokes?.[field]) {
+        currentSheet.rows[slot].salesStrokes[field] =
+          currentSheet.rows[slot].salesStrokes[field].filter(n => n <= nextVal);
       }
-      renderSheetAndControls();
-      scheduleAutoSave();
     }
+    renderSheetAndControls();
+    scheduleAutoSave();
+  }
+
 
     function scheduleAutoSave() {
       currentSheet.updatedAt = Date.now();
