@@ -1342,6 +1342,66 @@
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
       white-space: nowrap;
     }
+    /* 리치 텍스트(부분 색상 변경) 에디터 & 3색 볼펜 플로팅 바 */
+    .rich-input {
+      white-space: pre-wrap;
+      word-break: break-word;
+      cursor: text;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .rich-input:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .sheet-textarea.rich-input {
+      min-height: 54px;
+    }
+    #sheet-input-good.rich-input,
+    #sheet-input-improve.rich-input {
+      min-height: 74px;
+    }
+    .pen-toolbar {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 150;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.32);
+    }
+    .pen-toolbar.show {
+      display: inline-flex;
+    }
+    .pen-color-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid transparent;
+    }
+    .pen-color-btn.active {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .pen-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
   </style>
 </head>
 <body>
@@ -1624,10 +1684,10 @@
                 <tbody>
                   <tr>
                     <td>
-                      <textarea id="sheet-input-theme" rows="2" class="sheet-textarea" placeholder="오늘의 테마를 입력하세요"></textarea>
+                      <div id="sheet-input-theme" contenteditable="true" class="sheet-textarea rich-input" data-placeholder="오늘의 테마를 입력하세요"></div>
                     </td>
                     <td>
-                      <textarea id="sheet-input-goals" rows="2" class="sheet-textarea" placeholder="오늘의 목표를 입력하세요"></textarea>
+                      <div id="sheet-input-goals" contenteditable="true" class="sheet-textarea rich-input" data-placeholder="오늘의 목표를 입력하세요"></div>
                     </td>
                   </tr>
                 </tbody>
@@ -1651,10 +1711,10 @@
                 <tbody>
                   <tr>
                     <td>
-                      <textarea id="sheet-input-good" rows="3" class="sheet-textarea" placeholder="오늘 현장에서 잘했던 점"></textarea>
+                      <div id="sheet-input-good" contenteditable="true" class="sheet-textarea rich-input" data-placeholder="오늘 현장에서 잘했던 점"></div>
                     </td>
                     <td>
-                      <textarea id="sheet-input-improve" rows="3" class="sheet-textarea" placeholder="보완하고 개선할 점"></textarea>
+                      <div id="sheet-input-improve" contenteditable="true" class="sheet-textarea rich-input" data-placeholder="보완하고 개선할 점"></div>
                     </td>
                   </tr>
                 </tbody>
@@ -1689,8 +1749,7 @@
                     <tbody>
                       <tr>
                         <td style="vertical-align:top; height:175px;">
-                          <textarea id="sheet-input-note" class="sheet-textarea" style="height:173px; color:#dc2626;" placeholder="후원자 특이사항 및 현장 메모"></textarea>
-
+                          <div id="sheet-input-note" contenteditable="true" class="sheet-textarea rich-input" style="height:173px; overflow-y:auto;" data-placeholder="후원자 특이사항 및 현장 메모"></div>
                         </td>
                       </tr>
                     </tbody>
@@ -1988,7 +2047,19 @@
       </div>
     </div>
   </div>
-
+  <!-- 3색 볼펜(검·빨·파) 플로팅 선택 바 -->
+  <div id="pen-color-toolbar" class="pen-toolbar">
+    <span style="font-size:11px; font-weight:700; color:#cbd5e1; margin-right:2px;">🖊️ 펜 색상</span>
+    <button type="button" class="pen-color-btn active" data-pen-color="#111111" onmousedown="event.preventDefault()">
+      <span class="pen-dot" style="background:#111111;"></span>검정
+    </button>
+    <button type="button" class="pen-color-btn" data-pen-color="#dc2626" onmousedown="event.preventDefault()">
+      <span class="pen-dot" style="background:#dc2626;"></span>빨강
+    </button>
+    <button type="button" class="pen-color-btn" data-pen-color="#2563eb" onmousedown="event.preventDefault()">
+      <span class="pen-dot" style="background:#2563eb;"></span>파랑
+    </button>
+  </div>
   <!-- 토스트 메시지 -->
   <div id="toast-wrap" class="toast-wrap">
     <div id="toast-box" class="toast-box">알림</div>
@@ -2305,7 +2376,7 @@
           <td class="tally-cell" id="cell-pt-${idx}"></td>
           <td class="tally-cell" id="cell-close-${idx}"></td>
           <td>
-          <textarea rows="2" class="objection-input" data-obj-idx="${idx}" placeholder=""></textarea>
+            <div contenteditable="true" class="objection-input rich-input" data-obj-idx="${idx}" data-placeholder=""></div>
           </td>
         </tr>
       `).join("");
@@ -2325,7 +2396,12 @@
         <button type="button" class="slot-chip" data-chip-idx="${idx}">${slot}</button>
       `).join("");
     }
-
+    function toRichHtml(val) {
+      if (!val) return "";
+      const s = String(val);
+      if (/<(font|span|div|br)\b/i.test(s)) return s;
+      return escapeHtml(s).replace(/\n/g, "<br>");
+    }
     // -----------------------------------------------------------------------
     // 7. 전체 화면 렌더링 함수 (시트 + 컨트롤러 + 드롭다운)
     // -----------------------------------------------------------------------
@@ -2374,11 +2450,16 @@
       bindVal("sheet-input-members", currentSheet.fieldMembers);
       bindVal("sheet-date-picker", currentSheet.dateISO);
 
-      bindVal("sheet-input-theme", currentSheet.theme);
-      bindVal("sheet-input-goals", currentSheet.goals);
-      bindVal("sheet-input-good", currentSheet.goodPoints);
-      bindVal("sheet-input-improve", currentSheet.improvements);
-      bindVal("sheet-input-note", currentSheet.note);
+      const bindRich = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.innerHTML = toRichHtml(val);
+      };
+
+      bindRich("sheet-input-theme", currentSheet.theme);
+      bindRich("sheet-input-goals", currentSheet.goals);
+      bindRich("sheet-input-good", currentSheet.goodPoints);
+      bindRich("sheet-input-improve", currentSheet.improvements);
+      bindRich("sheet-input-note", currentSheet.note);
 
       // 11개 시간대 행 & 칩 업데이트
       TIME_SLOTS.forEach((slot, idx) => {
@@ -2390,9 +2471,9 @@
       document.getElementById(`cell-close-${idx}`).innerHTML = buildTallyHtml(r.close, ss.close);
 
 
-        const objInput = document.querySelector(`textarea[data-obj-idx="${idx}"]`);
+        const objInput = document.querySelector(`div[data-obj-idx="${idx}"]`);
         if (objInput && document.activeElement !== objInput) {
-          objInput.value = r.objection || "";
+          objInput.innerHTML = toRichHtml(r.objection || "");
         }
 
         const tr = document.querySelector(`tr[data-slot-idx="${idx}"]`);
@@ -2590,6 +2671,10 @@
 
       // 선택된 시간대 하이라이트 배경 제거 (순수 종이 문서처럼 출력)
       clone.querySelectorAll(".active-row").forEach(tr => tr.classList.remove("active-row"));
+      clone.querySelectorAll(".rich-input").forEach(el => {
+        el.removeAttribute("contenteditable");
+        el.removeAttribute("data-placeholder");
+      });
 
       // 원본과 복제본의 모든 input / textarea를 매칭하여 줄바꿈·정렬이 완벽히 보존되는 텍스트 노드로 치환
       const origInputs = original.querySelectorAll("input");
@@ -3414,8 +3499,8 @@ div.style.minHeight = isObj ? "34px" : `${origEl.offsetHeight || 56}px`;
         renderSheetAndControls();
       });
 
-      document.getElementById("sheet-timetable-tbody").addEventListener("click", (e) => {
-        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+     document.getElementById("sheet-timetable-tbody").addEventListener("click", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.closest(".rich-input")) return;
         const tr = e.target.closest("tr[data-slot-idx]");
         if (!tr) return;
         selectedSlotIndex = parseInt(tr.getAttribute("data-slot-idx"), 10);
@@ -3458,19 +3543,69 @@ div.style.minHeight = isObj ? "34px" : `${origEl.offsetHeight || 56}px`;
       bindSheetInput("sheet-input-site", "fieldSite");
       bindSheetInput("sheet-input-date", "date");
       bindSheetInput("sheet-input-members", "fieldMembers");
-      bindSheetInput("sheet-input-theme", "theme");
-      bindSheetInput("sheet-input-goals", "goals");
-      bindSheetInput("sheet-input-good", "goodPoints");
-      bindSheetInput("sheet-input-improve", "improvements");
-      bindSheetInput("sheet-input-note", "note");
+     const bindRichInput = (id, prop) => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", () => {
+          currentSheet[prop] = el.innerHTML === "<br>" ? "" : el.innerHTML;
+          scheduleAutoSave();
+        });
+      };
+      bindRichInput("sheet-input-theme", "theme");
+      bindRichInput("sheet-input-goals", "goals");
+      bindRichInput("sheet-input-good", "goodPoints");
+      bindRichInput("sheet-input-improve", "improvements");
+      bindRichInput("sheet-input-note", "note");
 
-      // Objection 입력 및 체크리스트 토글
+      // Objection 리치 텍스트 입력 저장
       document.getElementById("sheet-timetable-tbody").addEventListener("input", (e) => {
-        const inp = e.target.closest("textarea[data-obj-idx]");
+        const inp = e.target.closest("div[data-obj-idx]");
         if (!inp) return;
         const idx = parseInt(inp.getAttribute("data-obj-idx"), 10);
-        currentSheet.rows[TIME_SLOTS[idx]].objection = inp.value;
+        currentSheet.rows[TIME_SLOTS[idx]].objection = inp.innerHTML === "<br>" ? "" : inp.innerHTML;
         scheduleAutoSave();
+      });
+
+      // 3색 볼펜(검정·빨강·파랑) 플로팅 바 제어 및 색상 적용
+      let currentPenColor = "#111111";
+      let activeRichEl = null;
+      const penToolbar = document.getElementById("pen-color-toolbar");
+
+      document.addEventListener("focusin", (e) => {
+        const rich = e.target.closest(".rich-input");
+        if (rich) {
+          activeRichEl = rich;
+          penToolbar.classList.add("show");
+          try {
+            document.execCommand("styleWithCSS", false, true);
+            document.execCommand("foreColor", false, currentPenColor);
+          } catch (_) {}
+        } else if (!e.target.closest("#pen-color-toolbar")) {
+          penToolbar.classList.remove("show");
+        }
+      });
+
+      document.addEventListener("focusout", () => {
+        setTimeout(() => {
+          if (!document.activeElement?.closest(".rich-input") && !document.activeElement?.closest("#pen-color-toolbar")) {
+            penToolbar.classList.remove("show");
+          }
+        }, 150);
+      });
+
+      penToolbar.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-pen-color]");
+        if (!btn) return;
+        currentPenColor = btn.getAttribute("data-pen-color");
+        penToolbar.querySelectorAll(".pen-color-btn").forEach(b => b.classList.toggle("active", b === btn));
+
+        if (activeRichEl) {
+          activeRichEl.focus();
+          try {
+            document.execCommand("styleWithCSS", false, true);
+            document.execCommand("foreColor", false, currentPenColor);
+          } catch (_) {}
+          activeRichEl.dispatchEvent(new Event("input", { bubbles: true }));
+        }
       });
 
       document.getElementById("sheet-checklist-tbody").addEventListener("click", (e) => {
