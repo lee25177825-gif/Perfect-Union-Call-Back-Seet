@@ -1685,7 +1685,8 @@
                     <tbody>
                       <tr>
                         <td style="vertical-align:top; height:175px;">
-                          <textarea id="sheet-input-note" class="sheet-textarea" style="height:173px;" placeholder="후원자 특이사항 및 현장 메모"></textarea>
+                          <textarea id="sheet-input-note" class="sheet-textarea" style="height:173px; color:#dc2626;" placeholder="후원자 특이사항 및 현장 메모"></textarea>
+
                         </td>
                       </tr>
                     </tbody>
@@ -2615,7 +2616,7 @@
         div.textContent = origEl.value || "";
         div.style.fontSize = window.getComputedStyle(origEl).fontSize;
         div.style.lineHeight = window.getComputedStyle(origEl).lineHeight;
-        div.style.color = "#111111";
+        div.style.color = window.getComputedStyle(origEl).color || "#111111";
         div.style.padding = window.getComputedStyle(origEl).padding;
         div.style.minHeight = `${origEl.offsetHeight || 56}px`;
         div.style.whiteSpace = "pre-wrap";
