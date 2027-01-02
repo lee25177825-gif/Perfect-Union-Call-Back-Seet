@@ -852,18 +852,22 @@
       flex-shrink: 0;
     }
 
-    .objection-input {
-      width: 100%;
-      min-width: 0;
-      height: 34px;
-      box-sizing: border-box;
-      border: none;
-      background: transparent;
-      padding: 2px 7px;
-      font-size: 12.5px;
-      color: #111111;
-      outline: none;
-    }
+      .objection-input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    box-sizing: border-box;
+    border: none;
+    background: transparent;
+    resize: none;
+    overflow: hidden;
+    display: block;
+    padding: 3px 5px;
+    font-size: 8.5px; /* 진짜 딱 절반 크기를 원하시면 6.5px 로 변경 */
+    line-height: 1.35;
+    color: #111111;
+    outline: none;
+  }
 
     .objection-input:focus {
       background: rgba(2, 132, 199, 0.05);
@@ -2301,7 +2305,7 @@
           <td class="tally-cell" id="cell-pt-${idx}"></td>
           <td class="tally-cell" id="cell-close-${idx}"></td>
           <td>
-            <input type="text" class="objection-input" data-obj-idx="${idx}" placeholder="" />
+          <textarea rows="2" class="objection-input" data-obj-idx="${idx}" placeholder=""></textarea>
           </td>
         </tr>
       `).join("");
@@ -2386,7 +2390,7 @@
       document.getElementById(`cell-close-${idx}`).innerHTML = buildTallyHtml(r.close, ss.close);
 
 
-        const objInput = document.querySelector(`input[data-obj-idx="${idx}"]`);
+        const objInput = document.querySelector(`textarea[data-obj-idx="${idx}"]`);
         if (objInput && document.activeElement !== objInput) {
           objInput.value = r.objection || "";
         }
@@ -2618,7 +2622,8 @@
         div.style.lineHeight = window.getComputedStyle(origEl).lineHeight;
         div.style.color = window.getComputedStyle(origEl).color || "#111111";
         div.style.padding = window.getComputedStyle(origEl).padding;
-        div.style.minHeight = `${origEl.offsetHeight || 56}px`;
+        const isObj = origEl.classList.contains("objection-input");
+div.style.minHeight = isObj ? "34px" : `${origEl.offsetHeight || 56}px`;
         div.style.whiteSpace = "pre-wrap";
         div.style.wordBreak = "break-word";
         div.style.boxSizing = "border-box";
@@ -3410,7 +3415,7 @@
       });
 
       document.getElementById("sheet-timetable-tbody").addEventListener("click", (e) => {
-        if (e.target.tagName === "INPUT") return;
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
         const tr = e.target.closest("tr[data-slot-idx]");
         if (!tr) return;
         selectedSlotIndex = parseInt(tr.getAttribute("data-slot-idx"), 10);
@@ -3461,7 +3466,7 @@
 
       // Objection 입력 및 체크리스트 토글
       document.getElementById("sheet-timetable-tbody").addEventListener("input", (e) => {
-        const inp = e.target.closest("input[data-obj-idx]");
+        const inp = e.target.closest("textarea[data-obj-idx]");
         if (!inp) return;
         const idx = parseInt(inp.getAttribute("data-obj-idx"), 10);
         currentSheet.rows[TIME_SLOTS[idx]].objection = inp.value;
