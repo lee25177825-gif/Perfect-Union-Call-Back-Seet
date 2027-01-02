@@ -3906,8 +3906,8 @@ div.style.minHeight = isObj ? "34px" : `${origEl.offsetHeight || 56}px`;
     // -----------------------------------------------------------------------
     function bootstrapApp() {
       loadLocalBackup();
-      currentSheet.campaignerId = "";
-      currentSheet.name = "";
+      currentSheet = createBlankSheet();
+      undoStack = [];
       const todayISO = getTodayISO();
       document.getElementById("detail-date-start").value = todayISO;
       document.getElementById("detail-date-end").value = todayISO;
